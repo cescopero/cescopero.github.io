@@ -1,0 +1,36 @@
+:root{--ink:#1d1b26;--paper:#fbfbfd;--line:#dcd9e6;--accent:#7137dc;--muted:#5d596b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.7 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,nav,.meta{font-family:"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,iframe:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;padding-top:1.1rem;padding-bottom:1.1rem}
+.brand{font:700 1.15rem "Helvetica Neue",Arial,sans-serif;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+main{padding:2.5rem 0 3rem}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 1rem}
+h2{font-size:1.4rem;line-height:1.3;margin:2.8rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+p,ul,ol{max-width:40rem}
+.lead{font-size:1.15rem}
+.meta{color:var(--muted);font-size:.9rem}
+.embeds{display:flex;flex-wrap:wrap;gap:1rem}
+.embeds iframe{border:0;width:100%;max-width:350px;height:400px}
+.audio{margin:0 0 1.2rem}
+.audio audio{width:100%;max-width:40rem;display:block;margin-top:.3rem}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}
+.video{position:relative;aspect-ratio:16/9;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.courses{list-style:none;padding:0;margin:1.5rem 0}
+.courses li{padding:1.1rem 0 1.1rem 1.1rem;border-left:4px solid var(--accent);margin-bottom:1.2rem}
+.courses a.t{font:700 1.2rem "Helvetica Neue",Arial,sans-serif}
+.files{padding-left:1.2rem}
+.files li{margin:.4rem 0}
+.files .meta{margin-left:.4rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+footer a{color:var(--muted)}
