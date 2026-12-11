@@ -3,34 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/assets/img/favicon.png">
-<title>Protocolli MIDI e OSC: mappatura dei segnali di controllo · Francesco Perissi</title>
-<meta name="description" content="Slide della lezione 1 sui protocolli MIDI e OSC, con visualizzatore online e PDF scaricabile.">
+<title>Protocollo MIDI OSC: mappatura dei segnali di controllo · Computer Music · Francesco Perissi</title>
+<meta name="description" content="Slide della lezione 1 (Biennio, I anno) sui protocolli MIDI e OSC, con proiezione online e presentazione originale scaricabile.">
 <link rel="canonical" href="https://francescoperissi.com/didattica/computer-music/protocolli-midi-osc/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Francesco Perissi">
-<meta property="og:title" content="Protocolli MIDI e OSC: mappatura dei segnali di controllo · Francesco Perissi">
-<meta property="og:description" content="Slide della lezione 1 sui protocolli MIDI e OSC, con visualizzatore online e PDF scaricabile.">
+<meta property="og:title" content="Protocollo MIDI OSC: mappatura dei segnali di controllo · Computer Music · Francesco Perissi">
+<meta property="og:description" content="Slide della lezione 1 (Biennio, I anno) sui protocolli MIDI e OSC, con proiezione online e presentazione originale scaricabile.">
 <meta property="og:url" content="https://francescoperissi.com/didattica/computer-music/protocolli-midi-osc/">
 <meta property="og:image" content="https://francescoperissi.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/didattica/dida.css?v=3">
 <link rel="stylesheet" href="/assets/didattica/slides.css?v=3">
 </head>
-<body>
+<body class="dida">
 <header><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><div class="dd"><a href="/">About</a><div class="sub"><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/blog/">Blog</a></div></div><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/live/">Live</a><a href="/video/">Video</a><a href="/theater/">Theater</a><a href="/movies/">Movies</a><a href="https://www.fangoradio.com/shows/4" target="_blank" rel="noopener">Radio</a></div></div><a href="/didattica/" aria-current="page">Didattica</a><a href="https://francescoperissixo.bandcamp.com/merch" target="_blank" rel="noopener">Shop</a><a href="/contacts/">Contacts</a></nav></div></header>
-<main><div class="wrap">
-<p class="meta"><a href="/didattica/">Didattica</a> / <a href="/didattica/computer-music/">Computer Music</a> / <a href="/didattica/computer-music/#biennio-1">Biennio, I anno</a> / Protocolli MIDI e OSC</p>
-<h1>Protocolli MIDI e OSC: mappatura dei segnali di controllo</h1>
-<p class="lead">Lezione 1 · Biennio, I anno. Slide per la proiezione: clic sulla slide, frecce o tasti ← e → per cambiare slide; “Schermo intero” per proiettare.</p>
+<main>
+<section class="hero-d"><canvas aria-hidden="true"></canvas><div class="hero-in">
+<p class="tag"><a href="/didattica/">Didattica</a> / <a href="/didattica/computer-music/">Computer Music</a> / <a href="/didattica/computer-music/#lezioni">Biennio, I anno</a></p>
+<h1>Protocollo MIDI OSC</h1>
+<p class="lead">Mappatura dei segnali di controllo · Lezione 1 · Scienze del suono per la musica.</p>
+<ul class="stats"><li>Biennio · I anno</li><li>2 ore teoria + 2 ore pratica</li><li>Pure Data</li></ul>
+</div></section>
+<div class="dwrap">
+<div class="grid gside">
+<div>
 <div class="deck" id="deck" data-base="/didattica/computer-music/protocolli-midi-osc/" data-count="7" data-video="7" data-vbox="17.31,15.36,65.37,69.29" aria-label="Slide">
 <div class="stage"><img id="sl" alt="" width="2400" height="1350"><video id="vd" muted loop playsinline controls preload="none" hidden aria-label="Animazione della patch"></video></div>
 <div class="bar"><button type="button" id="prev" aria-label="Slide precedente">&larr;</button><span id="cnt" aria-live="polite">1 / 7</span><button type="button" id="next" aria-label="Slide successiva">&rarr;</button><button type="button" id="fs">Schermo intero</button></div>
 </div>
-<noscript><p>Le slide richiedono JavaScript: scarica il PDF qui sotto.</p></noscript>
-<ul class="files"><li><a href="/didattica/computer-music/protocolli-midi-osc/slide-protocolli-midi-osc.pptx" download>Presentazione originale con tutte le animazioni</a><span class="meta">PowerPoint · 2,9 MB</span></li></ul>
-<script src="/assets/didattica/slides.js?v=3" defer></script>
+<noscript><p>Le slide richiedono JavaScript: scarica la presentazione.</p></noscript>
+<p class="meta" style="margin:.6rem 0 0">Clic sulla slide, frecce o tasti ← e → per cambiare slide; “Schermo intero” per proiettare.</p>
+</div>
+<aside>
+<a class="dl" href="/didattica/computer-music/protocolli-midi-osc/slide-protocolli-midi-osc.pptx" download style="margin-bottom:1rem"><span>Presentazione originale con tutte le animazioni<br><small>PowerPoint · 2,9 MB</small></span><span aria-hidden="true">↓</span></a>
+<section class="panel" style="--i:1"><h2>Scheda della lezione</h2>
+<dl>
+<dt>Argomento</dt><dd>Protocollo MIDI OSC: mappatura dei segnali di controllo</dd>
+<dt>Durata</dt><dd>2 ore teoria, pausa 30 min, 2 ore pratica</dd>
+<dt>Obiettivi</dt><dd>Gli studenti conoscono i protocolli MIDI e OSC ed il loro utilizzo in ambito di controllo e performativo. Gli studenti riescono ad impostare un progetto installativo o performativo gestito dal mapping o dall’interpretazione di segnali di controllo in ambiente Pure Data.</dd>
+<dt>Spazi e strumenti</dt><dd>aula abbastanza insonorizzata, LIM, 4+ altoparlanti, mixer digitale, (PC e software fornite dal docente)</dd>
+<dt>Modalità di esame</dt><dd>gli studenti realizzano ed espongono un ambiente esecutivo di matrice storica o personale con Pure Data</dd>
+</dl></section>
+</aside>
+</div></div>
 </main>
 <footer><div class="wrap">© Francesco Perissi · <a href="https://francescoperissixo.bandcamp.com/">Bandcamp</a> · <a href="https://open.spotify.com/artist/6fkKhUL4ErOfEbTfLQ3Xsb">Spotify</a> · <a href="https://www.instagram.com/cesco_xo/?hl=it">Instagram</a> · <a href="https://www.facebook.com/francescoperissiXO/">Facebook</a></div></footer>
+<script src="/assets/didattica/dida.js?v=3" defer></script>
+<script src="/assets/didattica/slides.js?v=3" defer></script>
 </body>
 </html>
