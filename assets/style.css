@@ -62,3 +62,5 @@ figcaption{font:.9rem "Helvetica Neue",Arial,sans-serif;color:var(--muted);margi
 .dd>a::after{content:" ▾"}
 }
 @media not all and (hover:hover),(max-width:699px){.dd{display:contents}.dd>a{display:none}}
+nav{align-items:baseline}
+.dd{display:inline-flex;align-items:baseline}

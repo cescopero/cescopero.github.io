@@ -7,6 +7,14 @@
 <title>Francesco Perissi</title>
 <meta name="description" content="Francesco Perissi is an Italian composer, sound designer, guitarist, electronic music teacher and sound engineer based in Florence (IT).">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="canonical" href="https://francescoperissi.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Francesco Perissi">
+<meta property="og:title" content="Francesco Perissi">
+<meta property="og:description" content="Francesco Perissi is an Italian composer, sound designer, guitarist, electronic music teacher and sound engineer based in Florence (IT).">
+<meta property="og:url" content="https://francescoperissi.com/">
+<meta property="og:image" content="https://francescoperissi.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/home.css">
 </head>
@@ -61,10 +69,10 @@
 <script>
 (function(){
 var hs=document.querySelectorAll('.hero-img'),hc=document.querySelector('.hero-img.color'),t=document.querySelector('.topbar'),
-r=matchMedia('(prefers-reduced-motion: reduce)').matches;
+r=matchMedia('(prefers-reduced-motion: reduce)').matches,hv=matchMedia('(hover:hover)').matches;
 function f(){var y=scrollY,H=innerHeight,p=Math.min(y/H,1);
 t.classList.toggle('on',y>H*.8);
-if(!r){hs.forEach(function(h){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.45)});hc.style.setProperty('--o',Math.min(1,p*1.6).toFixed(3))}}
+if(!r){hs.forEach(function(h){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.45)});if(!hv)hc.style.setProperty('--o',Math.min(1,p*1.6).toFixed(3))}}
 addEventListener('scroll',f,{passive:true});f();
 var els=document.querySelectorAll('.reveal');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
