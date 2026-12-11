@@ -11,11 +11,12 @@
 <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body class="home">
-<header class="topbar"><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><a href="/">About</a><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a><a href="/didattica/">Didattica</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/cv/">CV</a><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><a href="/">About</a><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a></div></div><div class="dd"><a href="/projects/">Projects</a><div class="sub"><a href="/projects/">Projects</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a></div></div><a href="/didattica/">Didattica</a><div class="dd"><a href="/bio/">Bio</a><div class="sub"><a href="/bio/">Bio</a><a href="/cv/">CV</a></div></div><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav></div></header>
 <section class="hero" aria-label="Francesco Perissi">
-<div class="hero-img" style="--cover:url('/assets/img/cover.jpg');--cover-tall:url('/assets/img/cover-tall.jpg')" role="img" aria-label="Francesco Perissi in un parco, fotografia in bianco e nero"></div>
+<div class="hero-img" style="--cover:url('/assets/img/cover.jpg');--cover-tall:url('/assets/img/cover-tall.jpg')" role="img" aria-label="Francesco Perissi in un parco"></div>
+<div class="hero-img color" style="--cover:url('/assets/img/cover-color.jpg');--cover-tall:url('/assets/img/cover-tall-color.jpg')" aria-hidden="true"></div>
 <a class="logo" href="/"><img src="/assets/img/logo-white.png" alt="FPXO"></a>
-<nav aria-label="Principale (copertina)"><a href="/">About</a><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a><a href="/didattica/">Didattica</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/cv/">CV</a><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav>
+<nav aria-label="Principale (copertina)"><a href="/">About</a><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a></div></div><div class="dd"><a href="/projects/">Projects</a><div class="sub"><a href="/projects/">Projects</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a></div></div><a href="/didattica/">Didattica</a><div class="dd"><a href="/bio/">Bio</a><div class="sub"><a href="/bio/">Bio</a><a href="/cv/">CV</a></div></div><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav>
 <a class="down" href="#about" aria-label="Scorri ai contenuti">↓</a>
 </section>
 <main class="panels">
@@ -59,11 +60,11 @@
 </html>
 <script>
 (function(){
-var h=document.querySelector('.hero-img'),t=document.querySelector('.topbar'),
+var hs=document.querySelectorAll('.hero-img'),hc=document.querySelector('.hero-img.color'),t=document.querySelector('.topbar'),
 r=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function f(){var y=scrollY,H=innerHeight,p=Math.min(y/H,1);
 t.classList.toggle('on',y>H*.8);
-if(!r){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.55)}}
+if(!r){hs.forEach(function(h){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.45)});hc.style.setProperty('--o',Math.min(1,p*1.6).toFixed(3))}}
 addEventListener('scroll',f,{passive:true});f();
 var els=document.querySelectorAll('.reveal');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}

@@ -49,3 +49,16 @@ figcaption{font:.9rem "Helvetica Neue",Arial,sans-serif;color:var(--muted);margi
 .wp-block-image{text-align:center}
 .gs{filter:grayscale(var(--g,1));will-change:filter}
 @media (prefers-reduced-motion:reduce){.gs{filter:none}}
+
+/* Menu a gruppi */
+.dd{position:relative;display:inline-block}
+.dd>a::after{content:" ▾";font-size:.7em}
+.dd.on>a{border-bottom-color:var(--accent)}
+.sub{display:contents}
+@media (hover:hover) and (min-width:700px){
+.sub{display:none;position:absolute;top:100%;left:-.8rem;min-width:9rem;flex-direction:column;gap:.1rem;background:#fff;border:1px solid var(--line);border-radius:.5rem;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:.5rem .8rem;z-index:20}
+.dd:hover .sub,.dd:focus-within .sub{display:flex}
+.sub a{color:var(--ink)!important;white-space:nowrap}
+.dd>a::after{content:" ▾"}
+}
+@media not all and (hover:hover),(max-width:699px){.dd{display:contents}.dd>a{display:none}}

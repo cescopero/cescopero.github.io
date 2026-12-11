@@ -31,3 +31,6 @@
 @media (max-aspect-ratio:4/5){.hero-img{background-image:var(--cover-tall);background-position:center}}
 .about-photo{margin:2rem 0 0;max-width:30rem}
 .about-photo img{width:100%;height:auto;border-radius:.75rem;display:block}
+@media (hover:hover) and (min-width:700px){.hero nav .sub{top:auto;bottom:100%}}
+.hero-img.color{opacity:var(--o,0)}
+@media (prefers-reduced-motion:reduce){.hero-img.color{display:none}}
