@@ -1,0 +1,18 @@
+.demo{margin:1.5rem 0 2.2rem;border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:#fff}
+.demo h3{margin:0 0 .6rem;font-size:1.05rem}
+.demo canvas{display:block;width:100%;height:auto;background:#fff;border-radius:.3rem}
+.demo .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem 1.4rem;margin-top:.9rem;font:.9rem/1.3 "Helvetica Neue",Arial,sans-serif}
+.demo label{display:flex;flex-direction:column;gap:.25rem}
+.demo label span b{font-weight:700}
+.demo input[type=range]{width:100%;accent-color:var(--accent)}
+.demo select{font:inherit;padding:.3rem;border:1px solid var(--line);border-radius:.3rem}
+.demo .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.demo button{font:600 .9rem "Helvetica Neue",Arial,sans-serif;padding:.5rem 1rem;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:.4rem;cursor:pointer}
+.demo button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.demo button:focus-visible,.demo input:focus-visible,.demo select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.demo .out{font:.9rem/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--muted);margin:.6rem 0 0}
+.formula{font-family:"Helvetica Neue",Arial,sans-serif;background:#f3f1f8;border-radius:.4rem;padding:.5rem .9rem;display:inline-block;margin:.2rem 0}
+.noscript{color:var(--muted)}
+.spec{border-collapse:collapse;margin:1rem 0;font:.92rem/1.4 "Helvetica Neue",Arial,sans-serif;width:100%}
+.spec caption{text-align:left;color:var(--muted);padding-bottom:.4rem}
+.spec th,.spec td{border-bottom:1px solid var(--line);padding:.45rem .6rem;text-align:left}
