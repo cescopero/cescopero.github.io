@@ -42,3 +42,10 @@ figcaption{font:.9rem "Helvetica Neue",Arial,sans-serif;color:var(--muted);margi
 .stack>.video,.stack>figure{margin:1.5rem 0}
 .social{list-style:none;padding:0}
 .social li{margin:.4rem 0}
+
+/* Foto: ritaglio uniforme e passaggio da bianco e nero a colori durante lo scorrimento */
+.wp-block-image img{width:100%;max-width:34rem;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;margin:0 auto}
+.wp-block-image figcaption{max-width:34rem;margin-left:auto;margin-right:auto}
+.wp-block-image{text-align:center}
+.gs{filter:grayscale(var(--g,1));will-change:filter}
+@media (prefers-reduced-motion:reduce){.gs{filter:none}}

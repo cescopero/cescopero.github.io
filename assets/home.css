@@ -29,3 +29,5 @@
 .piece img{width:100%;height:auto;display:block}
 .piece audio{width:100%;display:block;margin-top:.5rem}
 @media (max-aspect-ratio:4/5){.hero-img{background-image:var(--cover-tall);background-position:center}}
+.about-photo{margin:2rem 0 0;max-width:30rem}
+.about-photo img{width:100%;height:auto;border-radius:.75rem;display:block}
