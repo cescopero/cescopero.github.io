@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/favicon.png">
 <title>Francesco Perissi</title>
 <meta name="description" content="Francesco Perissi is an Italian composer, sound designer, guitarist, electronic music teacher and sound engineer based in Florence (IT).">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/home.css">
 </head>
-<body>
-<header><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><a href="/">About</a><a href="/#music">Music</a><a href="/#video">Video</a><a href="/didattica/">Didattica</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="https://francescoperissi.wordpress.com/blog/">Blog</a><a href="https://francescoperissi.wordpress.com/contacts/">Contacts</a></nav></div></header>
-<main><div class="wrap">
-<h1>About</h1>
+<body class="home">
+<header class="topbar"><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><a href="/">About</a><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a><a href="/didattica/">Didattica</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/cv/">CV</a><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav></div></header>
+<section class="hero" aria-label="Francesco Perissi">
+<div class="hero-img" style="--cover:url('/assets/img/cover.jpg');--cover-tall:url('/assets/img/cover-tall.jpg')" role="img" aria-label="Francesco Perissi in un parco, fotografia in bianco e nero"></div>
+<a class="logo" href="/"><img src="/assets/img/logo-white.png" alt="FPXO"></a>
+<nav aria-label="Principale (copertina)"><a href="/">About</a><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a><a href="/didattica/">Didattica</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/cv/">CV</a><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav>
+<a class="down" href="#about" aria-label="Scorri ai contenuti">↓</a>
+</section>
+<main class="panels">
+<section class="panel" id="about"><div class="wrap reveal">
+<h2>About</h2>
 <p class="lead">Francesco Perissi is an Italian composer, sound designer, guitarist, electronic music teacher and sound engineer based in Florence (IT). His research focuses on exploring the expressive and technological potentials of the electric guitar by blending elements of pop music with academic expertise.</p>
-
-<h2 id="music">Music</h2>
+<p><a href="/bio/">Bio</a><a href="/cv/">CV</a> · <a href="/projects/">Projects</a> · <a href="/didattica/">Didattica</a></p>
+</div></section>
+<section class="panel alt" id="music"><div class="wrap reveal">
+<h2>Music</h2>
 <h3>XO</h3>
 <div class="embeds">
 <iframe title="Bandcamp player" src="https://bandcamp.com/EmbeddedPlayer/v=2/album=4171632380/size=large/bgcol=ffffff/linkcol=7137dc/tracklist=false/" loading="lazy"></iframe>
@@ -26,17 +38,36 @@
 <iframe title="Bandcamp player" src="https://bandcamp.com/EmbeddedPlayer/v=2/album=3482711307/size=large/bgcol=ffffff/linkcol=7137dc/tracklist=false/" loading="lazy"></iframe>
 </div>
 <h3>Electroacoustic Music</h3>
-<div class="audio"><em>EG_O</em> (2015)<audio controls preload="none" src="https://francescoperissi.wordpress.com/wp-content/uploads/2019/10/eg_o.mp3"></audio></div>
-<div class="audio"><em>Mpatia</em> (2016)<audio controls preload="none" src="https://francescoperissi.wordpress.com/wp-content/uploads/2019/10/mpatia.mp3"></audio></div>
-
-<h2 id="video">Video</h2>
+<div class="pieces">
+<figure class="piece"><img src="/assets/img/ego.jpg" alt="Partitura grafica di EG_O" loading="lazy"><figcaption><em>EG_O (2015)</em></figcaption><audio controls preload="none" src="/assets/audio/eg_o.mp3"></audio></figure>
+<figure class="piece"><img src="/assets/img/mpatia.jpg" alt="Partitura grafica di Mpatia" loading="lazy"><figcaption><em>Mpatia (2016)</em></figcaption><audio controls preload="none" src="/assets/audio/mpatia.mp3"></audio></figure></div>
+</div></section>
+<section class="panel dark" id="video"><div class="wrap reveal">
+<h2>Video</h2>
 <div class="videos">
 <div class="video"><iframe title="Video YouTube" src="https://www.youtube.com/embed/V7j92EoFckE" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
 <div class="video"><iframe title="Video YouTube" src="https://www.youtube.com/embed/Y7K7lqi7WkA" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
 <div class="video"><iframe title="Video YouTube" src="https://www.youtube.com/embed/Q1bIMVXc8kk" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
 <div class="video"><iframe title="Video YouTube" src="https://www.youtube.com/embed/V51RdEk_HTk" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
 </div>
-</div></main>
+</div></section>
+</main>
 <footer><div class="wrap">© Francesco Perissi · <a href="https://francescoperissixo.bandcamp.com/">Bandcamp</a> · <a href="https://open.spotify.com/artist/6fkKhUL4ErOfEbTfLQ3Xsb">Spotify</a> · <a href="https://www.instagram.com/cesco_xo/?hl=it">Instagram</a> · <a href="https://www.facebook.com/francescoperissiXO/">Facebook</a></div></footer>
+</body>
+</html>
+<script>
+(function(){
+var h=document.querySelector('.hero-img'),t=document.querySelector('.topbar'),
+r=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function f(){var y=scrollY,H=innerHeight,p=Math.min(y/H,1);
+t.classList.toggle('on',y>H*.8);
+if(!r){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.55)}}
+addEventListener('scroll',f,{passive:true});f();
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>

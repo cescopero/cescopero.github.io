@@ -34,3 +34,11 @@ p,ul,ol{max-width:40rem}
 .files .meta{margin-left:.4rem}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem}
 footer a{color:var(--muted)}
+figure{margin:1.5rem 0}
+figure img{max-width:100%;height:auto;display:block}
+figcaption{font:.9rem "Helvetica Neue",Arial,sans-serif;color:var(--muted);margin-top:.4rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:1.5rem 0}
+.gallery img{width:100%;height:auto;display:block}
+.stack>.video,.stack>figure{margin:1.5rem 0}
+.social{list-style:none;padding:0}
+.social li{margin:.4rem 0}
