@@ -4,7 +4,7 @@ document.addEventListener('pointermove',function(e){var p=e.target.closest&&e.ta
 var c=document.querySelector('.hero-d canvas');if(!c)return;
 var x=c.getContext('2d'),W=0,H=0,t=0,run=true,dpr=Math.min(2,window.devicePixelRatio||1);
 function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
-function draw(){x.clearRect(0,0,W,H);var cols=['rgba(94,231,255,.55)','rgba(155,123,255,.5)','rgba(255,107,214,.35)'];
+function draw(){x.clearRect(0,0,W,H);var cols=['rgba(11,111,192,.6)','rgba(109,59,224,.5)','rgba(214,36,159,.4)'];
  for(var k=0;k<3;k++){x.beginPath();x.lineWidth=1.6;x.strokeStyle=cols[k];
   for(var i=0;i<=W;i+=3){var u=i/W,env=Math.sin(Math.PI*u),
    y=H*.62+Math.sin(u*(9+k*5)+t*(.9+k*.35))*H*.14*env+Math.sin(u*(23+k*7)-t*(1.3+k*.2))*H*.05*env;
