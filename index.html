@@ -19,19 +19,19 @@
 <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body class="home">
-<header class="topbar"><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><a href="/">About</a><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a></div></div><div class="dd"><a href="/projects/">Projects</a><div class="sub"><a href="/projects/">Projects</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a></div></div><a href="/didattica/">Didattica</a><div class="dd"><a href="/bio/">Bio</a><div class="sub"><a href="/bio/">Bio</a><a href="/cv/">CV</a></div></div><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav></div></header>
+<header class="topbar"><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><div class="dd"><a href="/">About</a><div class="sub"><a href="/">About</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/blog/">Blog</a></div></div><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a><a href="/theater/">Theater</a><a href="/movies/">Movies</a><a href="https://www.fangoradio.com/shows/4" target="_blank" rel="noopener">Radio</a></div></div><a href="https://francescoperissixo.bandcamp.com/merch" target="_blank" rel="noopener">Shop</a><a href="/didattica/">Didattica</a><a href="/contacts/">Contacts</a></nav></div></header>
 <section class="hero" aria-label="Francesco Perissi">
 <div class="hero-img" style="--cover:url('/assets/img/cover.jpg');--cover-tall:url('/assets/img/cover-tall.jpg')" role="img" aria-label="Francesco Perissi in un parco"></div>
 <div class="hero-img color" style="--cover:url('/assets/img/cover-color.jpg');--cover-tall:url('/assets/img/cover-tall-color.jpg')" aria-hidden="true"></div>
 <a class="logo" href="/"><img src="/assets/img/logo-white.png" alt="FPXO"></a>
-<nav aria-label="Principale (copertina)"><a href="/">About</a><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a></div></div><div class="dd"><a href="/projects/">Projects</a><div class="sub"><a href="/projects/">Projects</a><a href="/movies/">Movies</a><a href="/theater/">Theater</a></div></div><a href="/didattica/">Didattica</a><div class="dd"><a href="/bio/">Bio</a><div class="sub"><a href="/bio/">Bio</a><a href="/cv/">CV</a></div></div><a href="/blog/">Blog</a><a href="/contacts/">Contacts</a></nav>
+<nav aria-label="Principale (copertina)"><div class="dd"><a href="/">About</a><div class="sub"><a href="/">About</a><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/blog/">Blog</a></div></div><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/#music">Music</a><a href="/live/">Live</a><a href="/video/">Video</a><a href="/theater/">Theater</a><a href="/movies/">Movies</a><a href="https://www.fangoradio.com/shows/4" target="_blank" rel="noopener">Radio</a></div></div><a href="https://francescoperissixo.bandcamp.com/merch" target="_blank" rel="noopener">Shop</a><a href="/didattica/">Didattica</a><a href="/contacts/">Contacts</a></nav>
 <a class="down" href="#about" aria-label="Scorri ai contenuti">↓</a>
 </section>
 <main class="panels">
 <section class="panel" id="about"><div class="wrap reveal">
 <h2>About</h2>
 <p class="lead">Francesco Perissi is an Italian composer, sound designer, guitarist, electronic music teacher and sound engineer based in Florence (IT). His research focuses on exploring the expressive and technological potentials of the electric guitar by blending elements of pop music with academic expertise.</p>
-<p><a href="/bio/">Bio</a> · <a href="/cv/">CV</a> · <a href="/projects/">Projects</a> · <a href="/didattica/">Didattica</a></p>
+<p><a href="/bio/">Bio</a> · <a href="/bio/#cv">CV</a> · <a href="/projects/">Projects</a> · <a href="/didattica/">Didattica</a></p>
 <figure class="about-photo"><img src="/assets/img/fpxo.jpg" alt="Francesco Perissi" loading="lazy" width="960" height="960"></figure>
 </div></section>
 <section class="panel alt" id="music"><div class="wrap reveal">
@@ -63,23 +63,20 @@
 </div></section>
 </main>
 <footer><div class="wrap">© Francesco Perissi · <a href="https://francescoperissixo.bandcamp.com/">Bandcamp</a> · <a href="https://open.spotify.com/artist/6fkKhUL4ErOfEbTfLQ3Xsb">Spotify</a> · <a href="https://www.instagram.com/cesco_xo/?hl=it">Instagram</a> · <a href="https://www.facebook.com/francescoperissiXO/">Facebook</a></div></footer>
-<script src="/assets/scroll.js" defer></script>
-</body>
-</html>
 <script>
 (function(){
 var hs=document.querySelectorAll('.hero-img'),hc=document.querySelector('.hero-img.color'),t=document.querySelector('.topbar'),
-r=matchMedia('(prefers-reduced-motion: reduce)').matches,hv=matchMedia('(hover:hover)').matches;
+r=matchMedia('(prefers-reduced-motion: reduce)').matches,hov=false;
 function f(){var y=scrollY,H=innerHeight,p=Math.min(y/H,1);
 t.classList.toggle('on',y>H*.8);
-if(!r){hs.forEach(function(h){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.45)});if(!hv)hc.style.setProperty('--o',Math.min(1,p*1.6).toFixed(3))}}
-addEventListener('scroll',f,{passive:true});f();
+if(!r){hs.forEach(function(h){h.style.setProperty('--s',1+p*.08);h.style.setProperty('--b',1-p*.45)});hc.style.setProperty('--o',Math.max(hov?1:0,Math.min(1,p*1.6)).toFixed(3))}}
+addEventListener('scroll',f,{passive:true});
+var hero=document.querySelector('.hero');hero.addEventListener('mouseenter',function(){hov=true;f()});hero.addEventListener('mouseleave',function(){hov=false;f()});f();
 var els=document.querySelectorAll('.reveal');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
 els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script src="/assets/scroll.js" defer></script>
 </body>
 </html>

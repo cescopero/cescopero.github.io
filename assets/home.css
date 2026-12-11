@@ -33,5 +33,4 @@
 .about-photo img{width:100%;height:auto;border-radius:.75rem;display:block}
 @media (hover:hover) and (min-width:700px){.hero nav .sub{top:auto;bottom:100%}}
 .hero-img.color{opacity:var(--o,0);transition:opacity .7s ease}
-@media (hover:hover){.hero:hover .hero-img.color{--o:1}}
 @media (prefers-reduced-motion:reduce){.hero-img.color{display:none}}
