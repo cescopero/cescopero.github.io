@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/favicon.png">
+<title>Elementi di fisica del suono e sue rappresentazioni · Francesco Perissi</title>
+<meta name="description" content="Onde sonore, grandezze fondamentali, forma d'onda, spettro e battimenti, con animazioni interattive.">
+<link rel="canonical" href="https://francescoperissi.com/didattica/acustica-psicoacustica/fisica-del-suono/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Francesco Perissi">
+<meta property="og:title" content="Elementi di fisica del suono e sue rappresentazioni · Francesco Perissi">
+<meta property="og:description" content="Onde sonore, grandezze fondamentali, forma d'onda, spettro e battimenti, con animazioni interattive.">
+<meta property="og:url" content="https://francescoperissi.com/didattica/acustica-psicoacustica/fisica-del-suono/">
+<meta property="og:image" content="https://francescoperissi.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/didattica/demo.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Francesco Perissi</a><nav aria-label="Principale"><div class="dd"><a href="/">About</a><div class="sub"><a href="/projects/">Projects</a><a href="/bio/">Bio</a><a href="/blog/">Blog</a></div></div><div class="dd"><a href="/#music">Music</a><div class="sub"><a href="/live/">Live</a><a href="/video/">Video</a><a href="/theater/">Theater</a><a href="/movies/">Movies</a><a href="https://www.fangoradio.com/shows/4" target="_blank" rel="noopener">Radio</a></div></div><a href="/didattica/" aria-current="page">Didattica</a><a href="https://francescoperissixo.bandcamp.com/merch" target="_blank" rel="noopener">Shop</a><a href="/contacts/">Contacts</a></nav></div></header>
+<main><div class="wrap">
+<p class="meta"><a href="/didattica/">Didattica</a> / <a href="/didattica/acustica-psicoacustica/">Acustica e psicoacustica</a> / Fisica del suono</p>
+<h1>Elementi di fisica del suono e sue rappresentazioni</h1>
+<p class="lead">Il suono come onda di pressione, le grandezze che lo descrivono e i modi per rappresentarlo: forma d’onda, spettro e spettrogramma. Le animazioni sono interattive.</p>
+<noscript><p class="noscript">Le animazioni richiedono JavaScript.</p></noscript>
+
+<h2 id="onda">Il suono come onda di pressione</h2>
+<p>Il suono è una perturbazione di pressione che si propaga in un mezzo elastico. In aria si tratta di un’onda longitudinale: le particelle oscillano intorno alla loro posizione di equilibrio nella stessa direzione in cui l’onda avanza, creando zone di compressione (pressione maggiore) e di rarefazione (pressione minore). L’onda trasporta energia, non materia.</p>
+<p>Nell’animazione i punti sono particelle d’aria; sotto, la curva mostra la variazione di pressione, massima dove le particelle sono più vicine. Il moto è rallentato di 200 volte, altrimenti non sarebbe visibile.</p>
+<div class="demo" data-demo="onda">
+<h3>Onda sonora longitudinale</h3>
+<canvas width="800" height="275" role="img" aria-label="Particelle d'aria che oscillano e curva della variazione di pressione"></canvas>
+<div class="ctl">
+<label>Frequenza: <span><b data-out="f"></b> Hz</span><input type="range" name="f" min="100" max="2000" value="440" step="10"></label><label>Ampiezza (relativa): <span><b data-out="a"></b> </span><input type="range" name="a" min="0.1" max="1" value="0.6" step="0.05"></label>
+</div>
+<div class="row"><button type="button" data-play aria-pressed="false">Pausa</button></div>
+<p class="out" data-info aria-live="off"></p>
+</div>
+
+<h2 id="grandezze">Grandezze fondamentali</h2>
+<ul>
+<li><strong>Frequenza</strong> <em>f</em>, in hertz (Hz): numero di oscillazioni al secondo. L’intervallo udibile per l’uomo è nominalmente 20 Hz – 20 kHz.</li>
+<li><strong>Periodo</strong> <em>T</em>: durata di un’oscillazione completa.</li>
+<li><strong>Lunghezza d’onda</strong> <em>λ</em>: distanza tra due punti consecutivi con la stessa fase.</li>
+<li><strong>Ampiezza</strong>: massimo scostamento della pressione dal valore di riposo. Il livello sonoro si esprime in decibel: <em>L</em> = 20·log<sub>10</sub>(<em>p</em>/<em>p</em><sub>0</sub>), con <em>p</em><sub>0</sub> = 20 µPa (livello di pressione sonora, dB SPL).</li>
+<li><strong>Fase</strong>: posizione all’interno del ciclo, in gradi o radianti.</li>
+</ul>
+<p><span class="formula"><em>T</em> = 1 / <em>f</em></span> &nbsp; <span class="formula"><em>λ</em> = <em>c</em> / <em>f</em></span></p>
+<p>La velocità del suono in aria vale circa <em>c</em> ≈ 343 m/s a 20 °C e dipende dalla temperatura (<em>c</em> ≈ 331,3 + 0,606·θ m/s, con θ in °C). Esempio: a 440 Hz, <em>T</em> ≈ 2,27 ms e <em>λ</em> ≈ 0,78 m.</p>
+
+<h2 id="rappresentazioni">Rappresentazioni del suono</h2>
+<h3>Forma d’onda (dominio del tempo)</h3>
+<p>Rappresenta l’ampiezza (pressione o tensione elettrica) in funzione del tempo. Mostra periodo, ampiezza e andamento generale, ma non rende immediato il contenuto in frequenza.</p>
+<h3>Spettro (dominio della frequenza)</h3>
+<p>Secondo il teorema di Fourier, un suono periodico di frequenza fondamentale <em>f</em><sub>0</sub> si può scomporre in una somma di sinusoidi con frequenze multiple intere di <em>f</em><sub>0</sub> (le armoniche). Lo spettro riporta l’ampiezza di ciascuna componente in funzione della frequenza.</p>
+<table class="spec">
+<caption>Ampiezze di picco delle armoniche nelle forme d’onda classiche (ampiezza totale ±1)</caption>
+<thead><tr><th scope="col">Forma d’onda</th><th scope="col">Armoniche presenti</th><th scope="col">Ampiezza della n-esima</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sinusoide</th><td>solo la fondamentale</td><td>1</td></tr>
+<tr><th scope="row">Quadra</th><td>solo dispari</td><td>4 / (π·n)</td></tr>
+<tr><th scope="row">Dente di sega</th><td>tutte</td><td>2 / (π·n)</td></tr>
+<tr><th scope="row">Triangolare</th><td>solo dispari</td><td>8 / (π²·n²)</td></tr>
+</tbody></table>
+<div class="demo" data-demo="forma">
+<h3>Forma d’onda e spettro</h3>
+<canvas id="wf" width="800" height="200" role="img" aria-label="Forma d'onda nel tempo"></canvas>
+<canvas data-spectrum width="800" height="200" role="img" aria-label="Spettro: ampiezza delle armoniche in funzione della frequenza" style="margin-top:.6rem"></canvas>
+<div class="ctl">
+<label>Forma d’onda: <select name="type"><option value="sine">Sinusoide</option><option value="square">Quadra</option><option value="triangle">Triangolare</option><option value="sawtooth">Dente di sega</option></select></label>
+<label>Frequenza fondamentale: <span><b data-out="f"></b> Hz</span><input type="range" name="f" min="50" max="1000" value="220" step="1"></label><label>Volume di ascolto: <span><b data-out="vol"></b> %</span><input type="range" name="vol" min="0" max="100" value="20" step="1"></label>
+</div>
+<div class="row"><button type="button" data-sound aria-pressed="false">Ascolta</button><span class="out">Abbassa il volume del dispositivo prima di premere Ascolta.</span></div>
+<p class="out" data-info aria-live="off"></p>
+</div>
+<h3>Spettrogramma (tempo e frequenza)</h3>
+<p>Lo spettrogramma mostra come lo spettro varia nel tempo: l’asse orizzontale è il tempo, quello verticale la frequenza e l’ampiezza è resa dal colore o dalla luminosità. Si ottiene calcolando la trasformata di Fourier su brevi finestre di segnale consecutive (trasformata di Fourier a breve termine, STFT). È la rappresentazione adatta a suoni che cambiano nel tempo, come il parlato o un brano musicale.</p>
+
+<h2 id="battimenti">Sovrapposizione e battimenti</h2>
+<p>Nei sistemi lineari vale il principio di sovrapposizione: la pressione risultante è la somma delle pressioni delle singole onde. Sommando due sinusoidi di uguale ampiezza con frequenze <em>f</em><sub>1</sub> e <em>f</em><sub>2</sub> molto vicine si ottiene:</p>
+<p><span class="formula">sin(2π<em>f</em><sub>1</sub><em>t</em>) + sin(2π<em>f</em><sub>2</sub><em>t</em>) = 2·cos(π(<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>)<em>t</em>)·sin(π(<em>f</em><sub>1</sub> + <em>f</em><sub>2</sub>)<em>t</em>)</span></p>
+<p>Il risultato è un’oscillazione alla frequenza media (<em>f</em><sub>1</sub> + <em>f</em><sub>2</sub>)/2, con ampiezza modulata dall’inviluppo |cos(π·Δ<em>f</em>·<em>t</em>)|: si percepiscono Δ<em>f</em> = |<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>| variazioni di intensità al secondo, i battimenti.</p>
+<div class="demo" data-demo="battimenti">
+<h3>Battimenti tra due sinusoidi</h3>
+<canvas width="800" height="200" role="img" aria-label="Somma di due sinusoidi con inviluppo dei battimenti"></canvas>
+<div class="ctl">
+<label>Frequenza f1: <span><b data-out="f"></b> Hz</span><input type="range" name="f" min="100" max="300" value="200" step="1"></label><label>Differenza Δf: <span><b data-out="d"></b> Hz</span><input type="range" name="d" min="0" max="10" value="2" step="0.5"></label><label>Volume di ascolto: <span><b data-out="vol"></b> %</span><input type="range" name="vol" min="0" max="100" value="20" step="1"></label>
+</div>
+<div class="row"><button type="button" data-sound aria-pressed="false">Ascolta</button><span class="out">Abbassa il volume del dispositivo prima di premere Ascolta.</span></div>
+<p class="out" data-info aria-live="off"></p>
+</div>
+
+<h2 id="bibliografia">Per approfondire</h2>
+<ul>
+<li>D. M. Howard, J. Angus, <em>Acoustics and Psychoacoustics</em>, Focal Press / Routledge.</li>
+</ul>
+<p class="meta">Le animazioni sono realizzate per questa pagina con Canvas e Web Audio API; non richiedono plugin né connessione dopo il caricamento.</p>
+<script src="/assets/didattica/demo.js" defer></script>
+</main>
+<footer><div class="wrap">© Francesco Perissi · <a href="https://francescoperissixo.bandcamp.com/">Bandcamp</a> · <a href="https://open.spotify.com/artist/6fkKhUL4ErOfEbTfLQ3Xsb">Spotify</a> · <a href="https://www.instagram.com/cesco_xo/?hl=it">Instagram</a> · <a href="https://www.facebook.com/francescoperissiXO/">Facebook</a></div></footer>
+</body>
+</html>
