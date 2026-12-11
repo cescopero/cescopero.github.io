@@ -10,5 +10,3 @@
 .deck:fullscreen .stage{max-height:calc(100vh - 5rem);border:0}
 .deck:fullscreen .bar{color:#fff}
 .deck .stage{cursor:pointer}
-.deck .stage img+img{position:absolute;inset:0;transition:opacity .45s ease}
-.deck .stage img[hidden]{display:none}
