@@ -33,3 +33,7 @@
 .fmgrid .fm h3{margin:.4rem 0 .6rem}
 .fmgrid .fm .formula{max-width:100%;overflow-x:auto}
 .fmgrid .fm ul{padding-left:1.2rem}
+.sx.ex{display:block;columns:auto}
+.sx.ex>*{grid-column:auto}
+.sx.ex h3{margin:1.6rem 0 .5rem;font-size:1.15rem}
+.sx.ex .es{max-width:60rem}
