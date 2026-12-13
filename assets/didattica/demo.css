@@ -46,3 +46,25 @@
 .finder button[hidden],.fm[hidden],.chips .chip[hidden]{display:none}
 .finder .out{margin:.4rem 0 0;min-height:1.2em}
 .finder input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.es .mcq{list-style:none;margin:.6rem 0 .4rem;padding:0;display:flex;flex-direction:column;gap:.45rem;max-width:44rem}
+.es .mo{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font:inherit;font-size:.97rem;color:inherit;padding:.6rem .8rem;background:#fff;border:1.5px solid #d6dbe8;border-radius:.6rem;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.es .mo:hover:not(:disabled){border-color:var(--c1,#0b6fc0);background:rgba(11,111,192,.05);transform:translateX(2px)}
+.es .mo:focus-visible{outline:2px solid var(--c1,#0b6fc0);outline-offset:2px}
+.es .bx{flex:none;width:1.3rem;height:1.3rem;border:2px solid #aab2c8;border-radius:.3rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;line-height:1;color:#fff;background:#fff}
+.es .lt{flex:none;font:600 .8rem "SF Mono",Menlo,monospace;color:var(--mu,#555e7a);text-transform:uppercase}
+.es .tx{flex:1}
+.es .mo:disabled{cursor:default}
+.es .mo.ok{border-color:#1a9d5c;background:rgba(26,157,92,.09)}
+.es .mo.ok .bx{background:#1a9d5c;border-color:#1a9d5c}
+.es .mo.ok .bx::after{content:"✓"}
+.es .mo.no{border-color:#d63a3a;background:rgba(214,58,58,.08)}
+.es .mo.no .bx{background:#d63a3a;border-color:#d63a3a}
+.es .mo.no .bx::after{content:"✕"}
+.es .mo.rv{border-color:#1a9d5c;border-style:dashed}
+.es .fb{margin:.5rem 0 0;padding:.65rem .9rem;border-left:3px solid #1a9d5c;background:rgba(26,157,92,.07);border-radius:.2rem;max-width:44rem}
+.es .fb.bad{border-left-color:#d63a3a;background:rgba(214,58,58,.06)}
+.es .fb .v{display:block;margin-bottom:.15rem}
+.es .fb.bad .v{color:#b52a2a}
+.es .fb:not(.bad) .v{color:#137a47}
+.es .rp{margin-left:.4rem;font:600 .8rem "Helvetica Neue",Arial,sans-serif;padding:.2rem .6rem;border:1px solid #aab2c8;background:#fff;border-radius:.4rem;cursor:pointer}
+.es .rp:hover{background:#f0f2f8}

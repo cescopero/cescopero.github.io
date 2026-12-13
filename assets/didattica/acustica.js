@@ -410,6 +410,9 @@ function chart(root){
 }
 var map={tipi:tipi,ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
 document.querySelectorAll('[data-ac]').forEach(function(r){var f=map[r.getAttribute('data-ac')];if(f){try{f(r)}catch(e){console.error('demo '+r.getAttribute('data-ac'),e)}}});
+document.querySelectorAll('li.mc').forEach(function(li){var ok=li.getAttribute('data-ok'),bs=li.querySelectorAll('.mo'),fb=li.querySelector('.fb'),v=fb.querySelector('.v');
+bs.forEach(function(b){b.addEventListener('click',function(){var good=b.getAttribute('data-l')===ok;bs.forEach(function(x){x.disabled=true;if(x.getAttribute('data-l')===ok&&!good)x.classList.add('rv')});b.classList.add(good?'ok':'no');fb.classList.toggle('bad',!good);v.textContent=good?'Risposta corretta':'Risposta sbagliata: la risposta giusta è la '+ok.toUpperCase();fb.hidden=false})});
+fb.querySelector('.rp').addEventListener('click',function(){bs.forEach(function(x){x.disabled=false;x.className='mo'});fb.hidden=true})});
 document.querySelectorAll('[data-sol]').forEach(function(b){b.addEventListener('click',function(){var o=b.nextElementSibling,h=o.hidden;o.hidden=!h;b.textContent=h?'Nascondi soluzione':'Mostra soluzione'})});
 document.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){var r=s.closest('[data-ac]');if(r){r._redraw&&r._redraw();r._upd&&r._upd()}})});
 })();

@@ -122,3 +122,10 @@ body.dida .deck .stage{box-shadow:0 20px 60px -24px rgba(20,30,80,.4)}
 body.dida .demo{box-shadow:0 20px 60px -28px rgba(20,30,80,.35)}
 body.dida .formula{background:rgba(11,111,192,.08)}
 .empty{background:rgba(255,255,255,.6)}
+/* Schede speciali del corso: .k-form = Formulario (viola), .k-es = Esercizi (arancio) */
+.lesson.k-form{border-color:#c9b6f5;background:rgba(109,59,224,.07)}
+.lesson.k-form:hover,.lesson.k-form:focus-visible{border-color:#6d3be0;background:rgba(109,59,224,.14)}
+.lesson.k-form .chip{color:#6d3be0;border-color:#c9b6f5}
+.lesson.k-es{border-color:#f2c795;background:rgba(224,122,18,.08)}
+.lesson.k-es:hover,.lesson.k-es:focus-visible{border-color:#e07a12;background:rgba(224,122,18,.15)}
+.lesson.k-es .chip{color:#b85f05;border-color:#f2c795}
