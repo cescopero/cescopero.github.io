@@ -44,6 +44,24 @@ function line(g,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath()}
 function info(root,s){var i=$(root,'[data-info]');if(i)i.textContent=s}
 function deg(r){return r*180/Math.PI}
 
+/* 0. tipi di onde: trasversale, longitudinale, superficie dell'acqua */
+function tipi(root){
+  var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,tI=$(root,'[name=tipo]'),lI=bind(root,'lam',function(v){return fmt(v,0)}),aI=bind(root,'a',function(v){return fmt(v,0)}),N=64,R=5;
+  function draw(t){
+    var ty=tI.value,lam=+lI.value,a=+aI.value,kk=TAU/lam,ph=TAU*t/3,x0=30,dx=(W-60)/(N-1),cy=H/2,rh=26,r,i;g.clearRect(0,0,W,H);
+    for(r=0;r<R;r++){var y0=cy+(r-(R-1)/2)*rh;
+      for(i=0;i<N;i++){var xe=x0+i*dx,arg=kk*(xe-x0)-ph,px=xe,py=y0;
+        if(ty==='tra')py=y0+a*Math.sin(arg);else if(ty==='lon')px=xe+a*Math.sin(arg);else{px=xe-a*Math.cos(arg);py=y0+a*Math.sin(arg)}
+        var mark=(r===2&&i%8===0);g.fillStyle=mark?C3:C1;g.globalAlpha=mark?1:.55;g.beginPath();g.arc(px,py,mark?5:3,0,TAU);g.fill()}}
+    g.globalAlpha=1;
+    /* traiettoria di una particella marcata */
+    var xm=x0+8*dx*2,ym=cy;g.strokeStyle=C3;g.lineWidth=1.3;g.setLineDash([3,3]);g.beginPath();
+    if(ty==='tra'){g.moveTo(xm,ym-a);g.lineTo(xm,ym+a)}else if(ty==='lon'){g.moveTo(xm-a,ym);g.lineTo(xm+a,ym)}else g.arc(xm,ym,a,0,TAU);g.stroke();g.setLineDash([]);
+    g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(W-150,H-18);g.lineTo(W-40,H-18);g.lineTo(W-48,H-24);g.moveTo(W-40,H-18);g.lineTo(W-48,H-12);g.stroke();txt(g,'propagazione',W-150,H-26,INK);
+    txt(g,'punti magenta: particelle marcate · linea tratteggiata: loro traiettoria',10,H-8,MU);
+    info(root,ty==='tra'?'Onda trasversale: gli spostamenti sono perpendicolari alla direzione di propagazione (esempi: onde in una corda, onde radio, luce).':ty==='lon'?'Onda longitudinale: gli spostamenti sono nella stessa direzione della propagazione; si formano regioni di compressione e di diradazione (esempio: il suono).':'Onda sulla superficie dell’acqua: né trasversale né longitudinale, le particelle descrivono traiettorie quasi circolari.')}
+  loop(root,draw);
+}
 /* 1. punto rotante e sua proiezione */
 function ruota(root){
   var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,fI=bind(root,'f',function(v){return fmt(v,2)}),mI=$(root,'[name=mode]');
@@ -390,7 +408,8 @@ function chart(root){
   sound(root,function(c,m){var o=c.createOscillator(),sel=$(root,'[name=tim]'),N=16;function w(){var re=new Float32Array(N+1),im=new Float32Array(N+1);if(sel.value==='sine')im[1]=1;else for(var h=1;h<=N;h++)im[h]=1/h;return c.createPeriodicWave(re,im)}
     o.setPeriodicWave(w());o.frequency.value=fn(+nI.value);o.connect(m);o.start();return{update:function(){o.setPeriodicWave(w());o.frequency.setTargetAtTime(fn(+nI.value),c.currentTime,.01)},stop:function(){o.stop()}}});
 }
-var map={ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
+var map={tipi:tipi,ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
 document.querySelectorAll('[data-ac]').forEach(function(r){var f=map[r.getAttribute('data-ac')];if(f){try{f(r)}catch(e){console.error('demo '+r.getAttribute('data-ac'),e)}}});
+document.querySelectorAll('[data-sol]').forEach(function(b){b.addEventListener('click',function(){var o=b.nextElementSibling,h=o.hidden;o.hidden=!h;b.textContent=h?'Nascondi soluzione':'Mostra soluzione'})});
 document.querySelectorAll('select').forEach(function(s){s.addEventListener('change',function(){var r=s.closest('[data-ac]');if(r){r._redraw&&r._redraw();r._upd&&r._upd()}})});
 })();

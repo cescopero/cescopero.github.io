@@ -16,3 +16,20 @@
 .spec{border-collapse:collapse;margin:1rem 0;font:.92rem/1.4 "Helvetica Neue",Arial,sans-serif;width:100%}
 .spec caption{text-align:left;color:var(--muted);padding-bottom:.4rem}
 .spec th,.spec td{border-bottom:1px solid var(--line);padding:.45rem .6rem;text-align:left}
+
+.es{margin:.4rem 0 1rem;padding-left:1.4rem}
+.es>li{margin:0 0 1.1rem;padding-left:.2rem}
+.es .opt{margin:.3rem 0 .5rem;font-size:.95rem;color:var(--mu,#555e7a)}
+.es .solb{font:600 .85rem "Helvetica Neue",Arial,sans-serif;padding:.35rem .8rem;border:1px solid var(--c2,#6d3be0);background:#fff;color:var(--c2,#6d3be0);border-radius:.4rem;cursor:pointer}
+.es .solb:hover{background:var(--c2,#6d3be0);color:#fff}
+.es .sol{margin:.5rem 0 0;padding:.6rem .9rem;border-left:3px solid var(--c1,#0b6fc0);background:rgba(11,111,192,.06);border-radius:.2rem}
+.es>li{break-inside:avoid}
+.tw{overflow-x:auto;margin:.6rem 0}
+.tw .spec{min-width:32rem;margin:0}
+.tw .spec td small{color:var(--mu,#555e7a)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1.4rem}
+.chips .chip{text-decoration:none}
+.fmgrid .fm{scroll-margin-top:5rem}
+.fmgrid .fm h3{margin:.4rem 0 .6rem}
+.fmgrid .fm .formula{max-width:100%;overflow-x:auto}
+.fmgrid .fm ul{padding-left:1.2rem}
