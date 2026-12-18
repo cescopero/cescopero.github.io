@@ -137,3 +137,9 @@ body.dida{background-image:none}
 .chips{gap:.4rem 1rem}
 .chips .chip{margin:0}
 .chips a.chip:hover{text-decoration:underline}
+
+/* Titoli di sezione: tratto colorato + titolo in grassetto */
+.sec{font:800 clamp(1.25rem,2vw,1.7rem)/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--tx);margin:2.8rem 0 1.1rem;gap:1rem}
+.sec::before{content:"";flex:none;width:2.6rem;height:.28rem;background:linear-gradient(90deg,var(--c1),var(--c2) 60%,var(--c3))}
+.tag::before{content:"";display:inline-block;vertical-align:middle;width:2rem;height:.22rem;margin:-.15rem .8rem 0 0;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.empty{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.95rem;font-style:italic}
