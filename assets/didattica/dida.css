@@ -143,3 +143,6 @@ body.dida{background-image:none}
 .sec::before{content:"";flex:none;width:2.6rem;height:.28rem;background:linear-gradient(90deg,var(--c1),var(--c2) 60%,var(--c3))}
 .tag::before{content:"";display:inline-block;vertical-align:middle;width:2rem;height:.22rem;margin:-.15rem .8rem 0 0;background:linear-gradient(90deg,var(--c1),var(--c2))}
 .empty{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.95rem;font-style:italic}
+
+/* Sfondo del titolo: sfumatura cangiante, sincronizzata con le onde */
+body.dida .hero-d{background:radial-gradient(60rem 22rem at 80% -10%,var(--g1,rgba(155,123,255,.16)),transparent 60%),radial-gradient(50rem 20rem at 5% 120%,var(--g2,rgba(94,231,255,.2)),transparent 60%)}
