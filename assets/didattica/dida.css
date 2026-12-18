@@ -129,3 +129,11 @@ body.dida .formula{background:rgba(11,111,192,.08)}
 .lesson.k-es{border-color:#f2c795;background:rgba(224,122,18,.08)}
 .lesson.k-es:hover,.lesson.k-es:focus-visible{border-color:#e07a12;background:rgba(224,122,18,.15)}
 .lesson.k-es .chip{color:#b85f05;border-color:#f2c795}
+/* Stile personale: niente fondo a quadretti, niente etichette a pillola */
+body.dida{background-image:none}
+.chip,.stats li{border:0;border-radius:0;background:none;padding:0}
+.chip{margin:0 .9rem .3rem 0}
+.stats{gap:.4rem 1.6rem}
+.chips{gap:.4rem 1rem}
+.chips .chip{margin:0}
+.chips a.chip:hover{text-decoration:underline}
