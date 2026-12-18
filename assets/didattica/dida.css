@@ -143,7 +143,3 @@ body.dida{background-image:none}
 .sec::before{content:"";flex:none;width:2.6rem;height:.28rem;background:linear-gradient(90deg,var(--c1),var(--c2) 60%,var(--c3))}
 .tag::before{content:"";display:inline-block;vertical-align:middle;width:2rem;height:.22rem;margin:-.15rem .8rem 0 0;background:linear-gradient(90deg,var(--c1),var(--c2))}
 .empty{font-family:"Helvetica Neue",Arial,sans-serif;font-size:.95rem;font-style:italic}
-
-/* Alone grigio che segue il mouse */
-.panel::before{background:radial-gradient(18rem 12rem at var(--mx,50%) var(--my,0%),rgba(90,98,120,.13),transparent 70%)}
-a.panel:hover,.panel.link:hover,a.panel:focus-visible{border-color:#8a91a6;box-shadow:0 14px 40px -16px rgba(40,48,70,.35)}
