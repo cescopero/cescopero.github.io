@@ -1,6 +1,5 @@
 (function(){
 var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.addEventListener('pointerover',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p||(e.relatedTarget&&p.contains(e.relatedTarget)))return;p.style.setProperty('--glow','hsla('+Math.floor(Math.random()*360)+',90%,58%,.22)')});
 document.addEventListener('pointermove',function(e){var p=e.target.closest&&e.target.closest('.panel');if(!p)return;var r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')});
 var c=document.querySelector('.hero-d canvas');if(!c)return;
 var x=c.getContext('2d'),W=0,H=0,t=0,run=true,dpr=Math.min(2,window.devicePixelRatio||1);
