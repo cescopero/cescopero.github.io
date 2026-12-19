@@ -80,6 +80,57 @@ function camp(root){
   mode.addEventListener('change',function(){root._upd&&root._upd()});
 }
 
+
+/* ---------- 1b. aliasing nel movimento: ruota ed elicottero ---------- */
+function ruota(root){
+  var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  outf(root,'f',function(v){return fmt(v,1)});outf(root,'fps',function(v){return fmt(v,0)});wire(root);
+  var playing=!reduce,vis=true,raf=0,t0=null,tt=0,btn=$(root,'[data-play]');
+  function wrapN(x){return x-Math.round(x)}
+  function wheel(cx,cy,R,ang,N,mark,blur){
+    g.save();g.translate(cx,cy);
+    g.strokeStyle=INK;g.lineWidth=5;g.beginPath();g.arc(0,0,R,0,TAU);g.stroke();
+    g.lineWidth=1.5;g.beginPath();g.arc(0,0,R*.82,0,TAU);g.stroke();
+    var reps=blur?10:1;
+    for(var r=0;r<reps;r++){
+      var a0=ang-(blur?r*(blur/reps):0);g.globalAlpha=blur?.22:1;
+      for(var i=0;i<N;i++){var a=a0+i*TAU/N;g.strokeStyle=(mark&&i===0)?C3:C1;g.lineWidth=(mark&&i===0)?5:3;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*R*.95,Math.sin(a)*R*.95);g.stroke()}}
+    g.globalAlpha=1;g.fillStyle=INK;g.beginPath();g.arc(0,0,7,0,TAU);g.fill();g.restore()}
+  function heli(cx,cy,R,ang,N,mark,blur){
+    g.save();g.translate(cx,cy);
+    g.fillStyle='#d9deec';g.strokeStyle=MU;g.lineWidth=2;
+    g.beginPath();g.ellipse(0,18,R*.30,R*.16,0,0,TAU);g.fill();g.stroke();
+    g.fillRect(R*.28,12,R*.70,10);g.strokeRect(R*.28,12,R*.70,10);
+    g.beginPath();g.ellipse(R*1.0,17,5,R*.20,0,0,TAU);g.fill();g.stroke();
+    var reps=blur?10:1;
+    for(var r=0;r<reps;r++){
+      var a0=ang-(blur?r*(blur/reps):0);g.globalAlpha=blur?.22:1;
+      for(var i=0;i<N;i++){var a=a0+i*TAU/N,ex=Math.cos(a)*R*.95,ey=Math.sin(a)*R*.22;g.strokeStyle=(mark&&i===0)?C3:C1;g.lineWidth=(mark&&i===0)?6:4;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(ex,ey);g.stroke()}}
+    g.globalAlpha=1;g.fillStyle=INK;g.beginPath();g.arc(0,0,6,0,TAU);g.fill();g.restore()}
+  function draw(){
+    var f=val(root,'f'),fps=val(root,'fps'),N=+$(root,'[name=n]').value,mark=$(root,'[name=mark]').checked,heliMode=$(root,'[name=obj]').value==='heli';
+    var fr=Math.floor(tt*fps)/fps,angT=TAU*f*tt,angS=TAU*f*fr;
+    g.clearRect(0,0,W,H);
+    var R=Math.min(H/2-34,120),cx1=W*.25,cx2=W*.75,cy=H/2+4;
+    g.strokeStyle=LN;g.beginPath();g.moveTo(W/2,10);g.lineTo(W/2,H-10);g.stroke();
+    var fn=heliMode?heli:wheel;
+    fn(cx1,cy,R,angT,N,mark,Math.min(TAU*f/60,TAU*.5));
+    fn(cx2,cy,R,angS,N,mark,0);
+    txt(g,'rotazione reale (sfocata per f alta)',cx1,20,MU,'center');
+    txt(g,'ripresa a '+fmt(fps,0)+' fotogrammi/s',cx2,20,MU,'center');
+    var per=mark?1:1/N,cyc=f/fps/per,fa=(wrapN(cyc))*per*fps; // giri/s apparenti
+    var q=f/fps;
+    var verso=Math.abs(fa)<1e-9?'ferma':(fa>0?'nello stesso verso':'in verso opposto');
+    info(root,'Frequenza di rotazione <b>'+fmt(f,1)+' giri/s</b> = <b>'+fmt(q,2)+'</b> giri per fotogramma'+(mark?'':' (con '+N+' elementi identici l’immagine si ripete ogni 1/'+N+' di giro)')+'. Movimento apparente: <b>'+fmt(fa,2)+' giri/s</b>, '+verso+(Math.abs(f)>fps/2/per?' · <b>aliasing</b>: la frequenza supera la metà della frequenza di ripresa':' · nessun aliasing: la frequenza è sotto la metà della frequenza di ripresa')+'.');
+  }
+  function frame(ts){if(t0==null)t0=ts;tt+=(ts-t0)/1000;t0=ts;draw();raf=playing&&vis?requestAnimationFrame(frame):0}
+  function start(){if(!raf&&playing&&vis){t0=null;raf=requestAnimationFrame(frame)}}
+  function sb(){if(btn){btn.setAttribute('aria-pressed',playing?'false':'true');btn.textContent=playing?'Pausa':'Riprendi'}}
+  if(btn)btn.addEventListener('click',function(){playing=!playing;sb();if(playing)start()});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)start()}).observe(root);
+  root._redraw=draw;init(root);sb();draw();start();
+}
+
 /* ---------- 2. quantizzazione ---------- */
 var MU255=255;
 function quantizer(N,logq,dith){
@@ -247,6 +298,6 @@ function rate(root){
   root._redraw=draw;draw();init(root);
 }
 
-var map={camp:camp,quant:quant,dinam:dinam,peso:peso,wav:wav,bytes:bytes,mask:mask,rate:rate};
+var map={camp:camp,ruota:ruota,quant:quant,dinam:dinam,peso:peso,wav:wav,bytes:bytes,mask:mask,rate:rate};
 document.querySelectorAll('[data-dg]').forEach(function(r){var f=map[r.getAttribute('data-dg')];if(f){try{f(r)}catch(e){console.error('demo '+r.getAttribute('data-dg'),e)}}});
 })();
