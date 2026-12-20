@@ -68,3 +68,13 @@
 .es .fb:not(.bad) .v{color:#137a47}
 .es .rp{margin-left:.4rem;font:600 .8rem "Helvetica Neue",Arial,sans-serif;padding:.2rem .6rem;border:1px solid #aab2c8;background:#fff;border-radius:.4rem;cursor:pointer}
 .es .rp:hover{background:#f0f2f8}
+
+.pf{margin:.7rem 0}.pf svg{display:block;max-width:100%;height:auto;max-height:340px}
+.esb{margin:1.6rem 0 0;max-width:68rem;border-radius:.4rem;overflow:hidden;background:#f1efe4}
+.esh{padding:.5rem 1rem;background:#c5d3c3;font:700 1.02rem "Helvetica Neue",Arial,sans-serif;color:#14172a}
+.esh span{color:#3d5a4a;margin-right:.4rem}
+.esc{padding:.7rem 1.1rem 1rem}
+.esc p{margin:.4rem 0}
+.esc .ess{font:700 1.08rem "Helvetica Neue",Arial,sans-serif;color:#3a92cc;margin-top:.2rem}
+.esc .esr{font:700 1.05rem "Helvetica Neue",Arial,sans-serif;color:#d62030;margin-top:1rem}
+.esc .nt{font-size:.92rem;color:var(--mu,#555e7a)}
