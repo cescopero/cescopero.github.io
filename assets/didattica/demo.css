@@ -80,3 +80,5 @@
 .esc .nt{font-size:.92rem;color:var(--mu,#555e7a)}
 .leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.15rem 1.2rem;margin:.3rem 0 .9rem;padding:0;list-style:none;font-size:.92rem;color:var(--mu,#555e7a)}
 .layers{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin:.5rem 0}.demo .layers label{display:flex;flex-direction:row;gap:.4rem;align-items:center;font-size:.95rem;cursor:pointer}.demo .layers input{width:auto;margin:0}.ctl label>i{font-style:normal}
+
+.pnav{display:flex;flex-wrap:wrap;gap:.8rem;margin:2.2rem 0 .5rem}.pnav .pn{flex:1 1 15rem;display:flex;flex-direction:column;gap:.15rem;padding:.9rem 1.1rem;border:1px solid #d9d5ea;border-radius:.5rem;background:#fff;color:inherit;text-decoration:none}.pnav .pn:hover,.pnav .pn:focus-visible{border-color:#6d3be0;background:#f6f3fd}.pnav .pn small{font-size:.8rem;color:#555e7a;font-family:ui-monospace,Menlo,monospace}.pnav .pn span{font-weight:600}.pnav .next{text-align:right;align-items:flex-end}

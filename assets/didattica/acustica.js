@@ -285,12 +285,76 @@ function tubo(root){
     line(g,C2,2.8);for(i=0;i<=200;i++){var u3=i/200,y=cy-p(u3)*ph*hh/2;if(i===0)g.moveTo(x0,y);else g.lineTo(x0+u3*(x1-x0),y)}g.stroke();
     txt(g,'pressione sonora: nodo all’estremità aperta'+(q.open?'':', ventre all’estremità chiusa'),x0,H-34,MU);
     var tb=[];for(i=1;i<=6;i++)tb.push(i+'° modo '+fmt(q.fn(i),0)+' Hz');txt(g,tb.join(' · '),x0,H-12,INK,'left','13px Helvetica,Arial,sans-serif');
-    info(root,(q.open?'f = n·c/(2L), n = 1, 2, 3, …':'f = (2n−1)·c/(4L): solo armoniche dispari')+' · L = '+fmt(q.L,2)+' m · c = '+C+' m/s · f₁ = '+fmt(q.f1,1)+' Hz · modo selezionato: '+fmt(f,1)+' Hz ('+q.mult(n)+'·f₁)')}
+    info(root,(q.open?'f = n·c/(2L), n = 1, 2, 3, …':'f = (2n−1)·c/(4L): solo armoniche dispari')+' · L = '+fmt(q.L,2)+' m · c = '+C+' m/s · f₁ = '+fmt(q.f1,1)+' Hz · λ₁ = '+fmt(C/q.f1,2)+' m = '+(q.open?'2L':'4L')+' · L = '+(q.open?'λ₁/2':'λ₁/4')+' = '+fmt(C/q.f1/(q.open?2:4),2)+' m · modo selezionato: '+fmt(f,1)+' Hz ('+q.mult(n)+'·f₁)')}
   function nmax(){nI.max=6}
   tI.addEventListener('change',function(){root._redraw();root._upd&&root._upd()});if(aud)aud.addEventListener('change',function(){root._upd&&root._upd()});nmax();loop(root,draw);
   sound(root,function(c,m){var o=c.createOscillator(),gn=c.createGain();o.connect(gn);gn.connect(m);o.start();
     function up(){var q=modes(),n=+nI.value;if(aud&&aud.value==='serie'){var N=24,re=new Float32Array(N+1),im=new Float32Array(N+1);for(var h=1;h<=N;h++)if(q.open||h%2)im[h]=1/h;o.setPeriodicWave(c.createPeriodicWave(re,im));o.frequency.value=q.f1}
       else{var re2=new Float32Array(2),im2=new Float32Array(2);im2[1]=1;o.setPeriodicWave(c.createPeriodicWave(re2,im2));o.frequency.value=q.fn(n)}}up();return{update:up,stop:function(){o.stop()}}});
+}
+
+/* 6b. serie delle armoniche naturali sul pentagramma */
+function serie(root){
+  var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,nI=bind(root,'nmax',function(v){return String(v)}),vb=bind(root,'vol'),F0=65.406,hit=0,cur=0,busy=false;
+  var N=[[36,14,0,'do2'],[48,21,0,'do3'],[55,25,0,'sol3'],[60,28,0,'do4'],[64,30,0,'mi4'],[67,32,0,'sol4'],[70,34,-1,'si♭4'],[72,35,0,'do5'],[74,36,0,'re5'],[76,37,0,'mi5'],[78,38,1,'fa♯5'],[79,39,0,'sol5'],[80,40,-1,'la♭5'],[82,41,-1,'si♭5'],[83,41,0,'si5'],[84,42,0,'do6']];
+  function X(n){return 96+(n-1)*43}
+  function Y(d){return 100-(d-30)*5}
+  function cents(n){var f=n*F0,m=N[n-1][0],fe=440*Math.pow(2,(m-69)/12);return 1200*Math.log(f/fe)/Math.LN2}
+  function ledger(x,d){var lo=d<=16&&d<28?1:0;g.strokeStyle=INK;g.lineWidth=1.2;
+    var ds=[];if(d>=28){if(d===28)ds.push(28);for(var q=40;q<=d;q+=2)if(q>=40)ds.push(q)}else{for(var q2=16;q2>=d;q2-=2)ds.push(q2)}
+    ds.forEach(function(e){var y=Y(e);g.beginPath();g.moveTo(x-12,y);g.lineTo(x+12,y);g.stroke()})}
+  function clefG(x){g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(x+2,112);g.bezierCurveTo(x-10,112,x-12,98,x-2,92);g.bezierCurveTo(x+8,86,x+18,92,x+16,102);g.bezierCurveTo(x+14,112,x-2,114,x-3,102);g.bezierCurveTo(x-3,90,x+12,76,x+10,64);g.bezierCurveTo(x+9,54,x+4,48,x+2,50);g.bezierCurveTo(x-2,54,x+2,76,x+6,94);g.bezierCurveTo(x+10,112,x+10,118,x+4,120);g.bezierCurveTo(x-1,122,x-4,118,x-2,115);g.stroke();g.fillStyle=INK;g.beginPath();g.arc(x-1,116,2.4,0,TAU);g.fill()}
+  function clefF(x){g.strokeStyle=INK;g.fillStyle=INK;g.lineWidth=2.2;g.beginPath();g.moveTo(x-6,130);g.bezierCurveTo(x+4,129,x+12,134,x+10,141);g.bezierCurveTo(x+8,150,x-2,158,x-14,164);g.stroke();g.beginPath();g.arc(x-6,130.5,3.4,0,TAU);g.fill();g.beginPath();g.arc(x+16,127,1.9,0,TAU);g.fill();g.beginPath();g.arc(x+16,137,1.9,0,TAU);g.fill()}
+  function draw(){
+    var nm=+nI.value,i;g.clearRect(0,0,W,H);g.strokeStyle=INK;g.lineWidth=1;
+    [60,70,80,90,100,120,130,140,150,160].forEach(function(y){g.beginPath();g.moveTo(40,y);g.lineTo(W-8,y);g.stroke()});
+    g.beginPath();g.moveTo(40,60);g.lineTo(40,160);g.stroke();
+    clefG(62);clefF(62);
+    for(i=1;i<=nm;i++){var n=i,e=N[n-1],x=X(n),y=e[1]>=28?Y(e[1]):Y(e[1]),dev=Math.abs(cents(n))>25,col=dev?C3:INK;
+      ledger(x,e[1]);
+      if(n===cur){g.fillStyle='rgba(109,59,224,.14)';g.fillRect(x-20,36,40,236)}
+      g.fillStyle=col;g.strokeStyle=col;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,6.4,4.6,-.35,0,TAU);g.fill();
+      var up=e[1]<34;g.beginPath();if(up){g.moveTo(x+6,y-1);g.lineTo(x+6,y-30)}else{g.moveTo(x-6,y+1);g.lineTo(x-6,y+30)}g.stroke();
+      if(e[2]){txt(g,e[2]>0?'♯':'♭',x-17,y+5,col,'center','700 16px Helvetica,Arial,sans-serif')}
+      txt(g,String(n),x,206,INK,'center','700 13px Helvetica,Arial,sans-serif');
+      txt(g,fmt(n*F0,0)+' Hz',x,222,MU,'center','11px Helvetica,Arial,sans-serif');
+      txt(g,e[3],x,238,INK,'center','12px Helvetica,Arial,sans-serif');
+      var c=cents(n);txt(g,(Math.round(Math.abs(c))===0?'':c>0?'+':'−')+fmt(Math.abs(c),0)+' c',x,254,dev?C3:MU,'center',(dev?'700 ':'')+'11px Helvetica,Arial,sans-serif')}
+    txt(g,'n',24,206,MU,'center');txt(g,'f',24,222,MU,'center');txt(g,'nota',24,238,MU,'center');txt(g,'c',24,254,MU,'center');
+    txt(g,'c = scarto in cent rispetto alla nota del temperamento equabile (la4 = 440 Hz); in magenta gli scarti maggiori di 25 cent',100,274,MU);
+    info(root,'Armoniche naturali del do2 (f₀ = '+fmt(F0,2)+' Hz): '+nm+(nm===1?' armonica mostrata':' armoniche mostrate')+' · clic su una nota per ascoltarla. Frequenza di una nota di ordine n: n·f₀ · intervalli: 1→2 ottava, 2→3 quinta, 3→4 quarta, 4→5 terza maggiore, 5→6 terza minore')}
+  function play(n,when,dur){var c=audio();if(!c)return;var vol=$(root,'[name=vol]'),mx=(vol?vol.value/100:.2)*.5,o=c.createOscillator(),a=c.createGain(),t=c.currentTime+(when||0)+.02;
+    o.type='sine';o.frequency.value=n*F0;o.connect(a);a.connect(c.destination);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(mx,t+.03);a.gain.setValueAtTime(mx,t+dur-.12);a.gain.linearRampToValueAtTime(0,t+dur);o.start(t);o.stop(t+dur+.02)}
+  function lit(n){cur=n;draw()}
+  k.el.addEventListener('click',function(ev){var r=k.el.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,n=Math.round((x-96)/43)+1,nm=+nI.value;if(n<1||n>nm||Math.abs(x-X(n))>22||busy)return;play(n,0,.9);lit(n);setTimeout(function(){if(!busy)lit(0)},900)});
+  var sb=$(root,'[data-seq]');
+  if(sb)sb.addEventListener('click',function(){if(busy)return;var nm=+nI.value,i;busy=true;sb.disabled=true;
+    for(i=1;i<=nm;i++)(function(n){play(n,(n-1)*.6,.55);setTimeout(function(){lit(n)},(n-1)*600)})(i);
+    setTimeout(function(){busy=false;sb.disabled=false;lit(0)},nm*600+200)});
+  nI.addEventListener('input',draw);root._redraw=draw;draw();
+}
+/* 13b. lunghezza delle canne d'organo */
+function canna(root){
+  var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,mI=bind(root,'m',function(v){return noteName(+v)}),rI=bind(root,'ref',function(v){return fmt(v,0)}),tI=$(root,'[name=type]'),aud=$(root,'[name=aud]');
+  function noteName(m){var nn=['do','do♯','re','re♯','mi','fa','fa♯','sol','sol♯','la','la♯','si'];return nn[((m%12)+12)%12]+(Math.floor(m/12)-1)}
+  function q(){var m=+mI.value,f=+rI.value*Math.pow(2,(m-69)/12),open=tI.value==='oo',lam=C/f;return{m:m,f:f,lam:lam,open:open,L:open?lam/2:lam/4}}
+  function draw(){
+    var s=q(),x0=60,wmax=W-120,Lmax=17,sc=wmax/Math.log(Lmax/.04),y=70,hh=46;g.clearRect(0,0,W,H);
+    function px(L){return x0+Math.log(L/.04)*sc}
+    g.strokeStyle=LN;g.lineWidth=1;g.fillStyle=MU;
+    [.05,.1,.2,.5,1,2,5,10].forEach(function(L){var x=px(L);g.beginPath();g.moveTo(x,y+hh+14);g.lineTo(x,y+hh+22);g.stroke();txt(g,(L<1?String(L).replace('.',','):String(L))+' m',x,y+hh+36,MU,'center','11px Helvetica,Arial,sans-serif')});
+    txt(g,'lunghezza L (scala logaritmica)',x0,y+hh+54,MU);
+    var xe=px(Math.max(s.L,.04));g.fillStyle='rgba(109,59,224,.16)';g.strokeStyle=C2;g.lineWidth=3;g.beginPath();g.rect(x0,y,xe-x0,hh);g.fill();g.stroke();
+    if(!s.open){g.fillStyle=C2;g.fillRect(x0-5,y-2,8,hh+4)}
+    txt(g,s.open?'canna aperta: L = λ/2':'canna chiusa: L = λ/4',x0,y-12,C2,'left','700 14px Helvetica,Arial,sans-serif');
+    g.strokeStyle=C3;g.lineWidth=2;g.setLineDash([5,4]);var xh=px(1.8);g.beginPath();g.moveTo(xh,y-24);g.lineTo(xh,y+hh+8);g.stroke();g.setLineDash([]);txt(g,'1,8 m (statura)',xh+6,y-26,C3,'left','11px Helvetica,Arial,sans-serif');
+    txt(g,'λ = '+fmt(s.lam,2)+' m',W-20,20,INK,'right','700 14px Helvetica,Arial,sans-serif');
+    info(root,noteName(s.m)+': f = '+fmt(s.f,1)+' Hz · λ = c/f = '+C+'/'+fmt(s.f,1)+' = '+fmt(s.lam,2)+' m · '+(s.open?'L = λ/2 = c/(2f) = ':'L = λ/4 = c/(4f) = ')+fmt(s.L,2)+' m (c = '+C+' m/s, temperatura 20 °C)')}
+  [tI,aud].forEach(function(e){e.addEventListener('change',function(){draw();root._upd&&root._upd()})});
+  root._redraw=draw;draw();
+  sound(root,function(c,m){var o=c.createOscillator();o.connect(m);o.start();
+    function up(){var s=q();if(aud.value==='serie'){var Nh=24,re=new Float32Array(Nh+1),im=new Float32Array(Nh+1);for(var h=1;h<=Nh;h++)if(s.open||h%2)im[h]=1/h;o.setPeriodicWave(c.createPeriodicWave(re,im))}else{var r2=new Float32Array(2),i2=new Float32Array(2);i2[1]=1;o.setPeriodicWave(c.createPeriodicWave(r2,i2))}o.frequency.value=s.f}
+    up();return{update:up,stop:function(){o.stop()}}});
 }
 /* 13. risuonatore di Helmholtz */
 function helm(root){
@@ -580,7 +644,7 @@ function grand(root){
   sound(root,function(c,m){var gn=c.createGain();gn.gain.value=+aI.value;gn.connect(m);var o=osc(c,'sine',+fI.value,gn);return{update:function(){o.frequency.setTargetAtTime(+fI.value,c.currentTime,.02);gn.gain.setTargetAtTime(+aI.value,c.currentTime,.02)},stop:function(){o.stop()}}});
   loop(root,draw);
 }
-var map={tipi:tipi,grand:grand,fourier:fourier,spett:spett,fronti:fronti,ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
+var map={tipi:tipi,grand:grand,fourier:fourier,spett:spett,fronti:fronti,ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,canna:canna,serie:serie,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
 document.querySelectorAll('[data-ac]').forEach(function(r){var f=map[r.getAttribute('data-ac')];if(f){try{f(r)}catch(e){console.error('demo '+r.getAttribute('data-ac'),e)}}});
 document.querySelectorAll('li.mc').forEach(function(li){var ok=li.getAttribute('data-ok'),bs=li.querySelectorAll('.mo'),fb=li.querySelector('.fb'),v=fb.querySelector('.v');
 bs.forEach(function(b){b.addEventListener('click',function(){var good=b.getAttribute('data-l')===ok;bs.forEach(function(x){x.disabled=true;if(x.getAttribute('data-l')===ok&&!good)x.classList.add('rv')});b.classList.add(good?'ok':'no');fb.classList.toggle('bad',!good);v.textContent=good?'Risposta corretta':'Risposta sbagliata: la risposta giusta è la '+ok.toUpperCase();fb.hidden=false})});
