@@ -27,3 +27,22 @@ function loop(){if(run){t+=.016;step();draw()}requestAnimationFrame(loop)}
 size();draw();addEventListener('resize',function(){size();draw()});
 if(!red){if('IntersectionObserver' in window)new IntersectionObserver(function(en){run=en[0].isIntersecting}).observe(c);requestAnimationFrame(loop)}
 })();
+
+/* finestra "Download patch" per gli argomenti senza materiali online */
+(function(){
+var bs=document.querySelectorAll('[data-patch]');if(!bs.length||!window.HTMLDialogElement)return;
+var d=document.createElement('dialog');d.className='pdlg';d.setAttribute('aria-labelledby','pdt');
+d.innerHTML='<h3 id="pdt"></h3><p class="pt"></p><div class="row"><a class="dl" href="#"><span class="lb"></span><span aria-hidden="true">→</span></a><button type="button" class="x">Chiudi</button></div>';
+document.body.appendChild(d);
+var t=d.querySelector('#pdt'),pt=d.querySelector('.pt'),a=d.querySelector('a.dl'),lb=d.querySelector('.lb');
+d.querySelector('.x').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+bs.forEach(function(b){b.addEventListener('click',function(){
+ var k=b.dataset.kind,topic=b.dataset.patch,course=b.dataset.course;
+ var w=k==='patch'?'patch':'materiali';
+ t.textContent=k==='patch'?'Download patch':'Download materiali';
+ pt.textContent=topic+': '+(k==='patch'?'la patch si riceve':'i materiali si ricevono')+' via email su richiesta.';
+ lb.textContent=k==='patch'?'Richiedi la patch':'Richiedi i materiali';
+ a.href='mailto:perissi.francesco@gmail.com?subject='+encodeURIComponent('Richiesta '+w+' - '+course+' - '+topic);
+ d.showModal()})});
+})();
