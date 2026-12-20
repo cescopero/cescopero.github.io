@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://francescoperissi.com/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/style.css?v=3">
-<link rel="stylesheet" href="/assets/didattica/dida.css?v=17">
+<link rel="stylesheet" href="/assets/didattica/dida.css?v=18">
 <link rel="stylesheet" href="/assets/didattica/demo.css?v=7">
 </head>
 <body class="dida">
@@ -28,11 +28,7 @@
 <p class="lead">Il suono come onda di pressione, le grandezze che lo descrivono e i modi per rappresentarlo: forma d’onda, spettro e spettrogramma. Le animazioni sono interattive</p>
 </div></section><div class="dwrap"><noscript><p class="noscript">Le animazioni richiedono JavaScript</p></noscript>
 
-<section class="sx"><h2 id="onda">Il suono come onda di pressione</h2>
-<p>Il suono è una perturbazione di pressione che si propaga in un mezzo elastico. In aria si tratta di un’onda longitudinale: le particelle oscillano intorno alla loro posizione di equilibrio nella stessa direzione in cui l’onda avanza, creando zone di compressione (pressione maggiore) e di rarefazione (pressione minore). L’onda trasporta energia, non materia.</p>
-<p>Nelle onde <strong>trasversali</strong> (onde in una corda, onde radio, luce) lo spostamento è perpendicolare alla propagazione; nelle onde <strong>longitudinali</strong> (il suono) è parallelo. Le onde sulla superficie dell’acqua non sono né l’uno né l’altro: le particelle descrivono traiettorie quasi circolari. Approfondimento con simulazione: <a href="/didattica/acustica-psicoacustica/moto-armonico-onde-viaggianti/#tipi-di-onde">natura e tipi di onde</a>.</p>
-<p>Nell’animazione i punti sono particelle d’aria; sotto, la curva mostra la variazione di pressione, massima dove le particelle sono più vicine. Il moto è rallentato di 200 volte, altrimenti non sarebbe visibile.</p>
-<div class="demo" data-demo="onda">
+<section class="sx"><h2 id="onda">Il suono come onda di pressione</h2><p>Il suono è una perturbazione di pressione che si propaga in un mezzo elastico.</p><details class="appr"><summary>Approfondimento</summary><p>In aria si tratta di un’onda longitudinale: le particelle oscillano intorno alla loro posizione di equilibrio nella stessa direzione in cui l’onda avanza, creando zone di compressione (pressione maggiore) e di rarefazione (pressione minore). L’onda trasporta energia, non materia.</p><p>Nelle onde <strong>trasversali</strong> (onde in una corda, onde radio, luce) lo spostamento è perpendicolare alla propagazione; nelle onde <strong>longitudinali</strong> (il suono) è parallelo. Le onde sulla superficie dell’acqua non sono né l’uno né l’altro: le particelle descrivono traiettorie quasi circolari. Approfondimento con simulazione: <a href="/didattica/acustica-psicoacustica/moto-armonico-onde-viaggianti/#tipi-di-onde">natura e tipi di onde</a>.</p><p>Nell’animazione i punti sono particelle d’aria; sotto, la curva mostra la variazione di pressione, massima dove le particelle sono più vicine. Il moto è rallentato di 200 volte, altrimenti non sarebbe visibile.</p></details><div class="demo" data-demo="onda">
 <h3>Onda sonora longitudinale</h3>
 <canvas width="800" height="275" role="img" aria-label="Particelle d'aria che oscillano e curva della variazione di pressione"></canvas>
 <div class="ctl">
@@ -40,9 +36,7 @@
 </div>
 <div class="row"><button type="button" data-play aria-pressed="false">Pausa</button></div>
 <p class="out" data-info aria-live="off"></p>
-</div>
-
-</section>
+</div></section>
 <section class="sx"><h2 id="grandezze">Grandezze fondamentali</h2>
 <ul>
 <li><strong>Frequenza</strong> <em>f</em>, in hertz (Hz): numero di oscillazioni al secondo. L’intervallo udibile per l’uomo è nominalmente 20 Hz – 20 kHz.</li>
@@ -84,11 +78,7 @@
 <p>Lo spettrogramma mostra come lo spettro varia nel tempo: l’asse orizzontale è il tempo, quello verticale la frequenza e l’ampiezza è resa dal colore o dalla luminosità. Si ottiene calcolando la trasformata di Fourier su brevi finestre di segnale consecutive (trasformata di Fourier a breve termine, STFT). È la rappresentazione adatta a suoni che cambiano nel tempo, come il parlato o un brano musicale.</p>
 
 </section>
-<section class="sx"><h2 id="battimenti">Sovrapposizione e battimenti</h2>
-<p>Nei sistemi lineari vale il principio di sovrapposizione: la pressione risultante è la somma delle pressioni delle singole onde. Sommando due sinusoidi di uguale ampiezza con frequenze <em>f</em><sub>1</sub> e <em>f</em><sub>2</sub> molto vicine si ottiene:</p>
-<p><span class="formula">sin(2π<em>f</em><sub>1</sub><em>t</em>) + sin(2π<em>f</em><sub>2</sub><em>t</em>) = 2·cos(π(<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>)<em>t</em>)·sin(π(<em>f</em><sub>1</sub> + <em>f</em><sub>2</sub>)<em>t</em>)</span></p>
-<p>Il risultato è un’oscillazione alla frequenza media (<em>f</em><sub>1</sub> + <em>f</em><sub>2</sub>)/2, con ampiezza modulata dall’inviluppo |cos(π·Δ<em>f</em>·<em>t</em>)|: si percepiscono Δ<em>f</em> = |<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>| variazioni di intensità al secondo, i battimenti.</p>
-<div class="demo" data-demo="battimenti">
+<section class="sx"><h2 id="battimenti">Sovrapposizione e battimenti</h2><p>Nei sistemi lineari vale il principio di sovrapposizione: la pressione risultante è la somma delle pressioni delle singole onde.</p><details class="appr"><summary>Approfondimento</summary><p>Sommando due sinusoidi di uguale ampiezza con frequenze <em>f</em><sub>1</sub> e <em>f</em><sub>2</sub> molto vicine si ottiene:</p><p><span class="formula">sin(2π<em>f</em><sub>1</sub><em>t</em>) + sin(2π<em>f</em><sub>2</sub><em>t</em>) = 2·cos(π(<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>)<em>t</em>)·sin(π(<em>f</em><sub>1</sub> + <em>f</em><sub>2</sub>)<em>t</em>)</span></p><p>Il risultato è un’oscillazione alla frequenza media (<em>f</em><sub>1</sub> + <em>f</em><sub>2</sub>)/2, con ampiezza modulata dall’inviluppo |cos(π·Δ<em>f</em>·<em>t</em>)|: si percepiscono Δ<em>f</em> = |<em>f</em><sub>2</sub> − <em>f</em><sub>1</sub>| variazioni di intensità al secondo, i battimenti.</p></details><div class="demo" data-demo="battimenti">
 <h3>Battimenti tra due sinusoidi</h3>
 <canvas width="800" height="200" role="img" aria-label="Somma di due sinusoidi con inviluppo dei battimenti"></canvas>
 <div class="ctl">
@@ -96,9 +86,7 @@
 </div>
 <div class="row"><button type="button" data-sound aria-pressed="false">Ascolta</button><span class="out">Abbassa il volume del dispositivo prima di premere Ascolta.</span></div>
 <p class="out" data-info aria-live="off"></p>
-</div>
-
-</section>
+</div></section>
 <section class="sx"><h2 id="bibliografia">Per approfondire</h2>
 <ul>
 <li>D. M. Howard, J. Angus, <em>Acoustics and Psychoacoustics</em>, Focal Press / Routledge.</li>

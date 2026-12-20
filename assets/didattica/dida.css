@@ -161,3 +161,13 @@ dialog.pdlg p{margin:.3rem 0 1rem;color:#555e7a}
 dialog.pdlg .row{display:flex;gap:.7rem;flex-wrap:wrap}
 dialog.pdlg a.dl,dialog.pdlg button{font:inherit;cursor:pointer}
 dialog.pdlg button.x{background:none;border:1px solid var(--dl);border-radius:10px;padding:.5rem 1rem;color:#1d1b26}
+
+details.appr{margin:.9rem 0 1rem;border:1px solid var(--dl);border-radius:12px;background:rgba(255,255,255,.6)}
+details.appr>summary{cursor:pointer;list-style:none;padding:.65rem 1rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+details.appr>summary::-webkit-details-marker{display:none}
+details.appr>summary::after{content:"+";font-size:1.25rem;line-height:1;font-weight:400}
+details.appr[open]>summary::after{content:"\2212"}
+details.appr>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:12px}
+details.appr[open]{padding-bottom:.4rem}
+details.appr>:not(summary){margin-left:1rem;margin-right:1rem}
+details.appr>table{width:calc(100% - 2rem)}
