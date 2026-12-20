@@ -178,3 +178,4 @@ details.appr>table{width:calc(100% - 2rem)}
 .demo .fk{display:flex;flex-wrap:wrap;gap:.45rem .6rem;margin:.1rem 0 .9rem}
 .demo .fk .formula{font-size:1.02rem}
 .sx>.demo{max-width:68rem}
+details.appr>table.spec{width:auto;max-width:calc(100% - 2rem);margin-bottom:.8rem}
