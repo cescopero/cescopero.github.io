@@ -171,3 +171,10 @@ details.appr>summary:focus-visible{outline:2px solid currentColor;outline-offset
 details.appr[open]{padding-bottom:.4rem}
 details.appr>:not(summary){margin-left:1rem;margin-right:1rem}
 details.appr>table{width:calc(100% - 2rem)}
+
+.sx{display:block}
+.sx>.demo{margin:1rem 0 1.2rem}
+.sx>:not(h2):not(figure):not(table):not(.demo){max-width:48rem}
+.demo .fk{display:flex;flex-wrap:wrap;gap:.45rem .6rem;margin:.1rem 0 .9rem}
+.demo .fk .formula{font-size:1.02rem}
+.sx>.demo{max-width:68rem}
