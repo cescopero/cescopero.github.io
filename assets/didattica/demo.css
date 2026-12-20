@@ -78,3 +78,5 @@
 .esc .ess{font:700 1.08rem "Helvetica Neue",Arial,sans-serif;color:#3a92cc;margin-top:.2rem}
 .esc .esr{font:700 1.05rem "Helvetica Neue",Arial,sans-serif;color:#d62030;margin-top:1rem}
 .esc .nt{font-size:.92rem;color:var(--mu,#555e7a)}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.15rem 1.2rem;margin:.3rem 0 .9rem;padding:0;list-style:none;font-size:.92rem;color:var(--mu,#555e7a)}
+.layers{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin:.5rem 0}.demo .layers label{display:flex;flex-direction:row;gap:.4rem;align-items:center;font-size:.95rem;cursor:pointer}.demo .layers input{width:auto;margin:0}.ctl label>i{font-style:normal}

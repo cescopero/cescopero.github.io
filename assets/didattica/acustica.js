@@ -390,23 +390,85 @@ function form(root){
 /* 18. frequency chart */
 function chart(root){
   var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,nI=bind(root,'n',function(v){return String(v)}),aI=bind(root,'ref',function(v){return fmt(v,0)}),names=['do','do♯','re','re♯','mi','fa','fa♯','sol','sol♯','la','la♯','si'];
+  var chk={};['lb','ls','lv','ln','la'].forEach(function(n){chk[n]=$(root,'[name='+n+']');chk[n].addEventListener('change',function(){draw()})});
+  /* bande: Headphonesty, Audient, Gear4music (i confini variano da fonte a fonte) */
+  var BANDS=[[20,60,'sub-bassi'],[60,250,'bassi'],[250,500,'medio-bassi'],[500,2000,'medi'],[2000,4000,'medio-alti'],[4000,6000,'presenza'],[6000,20000,'brillantezza']];
+  /* estensioni (numeri MIDI): HyperPhysics, «Playing Ranges of Instruments»; pianoforte A0–C8 */
+  var INS=[['Pianoforte',21,108,'t'],['Arpa',23,104,'t'],['Contrabbasso',28,59,'a'],['Violoncello',36,76,'a'],['Viola',48,84,'a'],['Violino',55,100,'a'],['Fagotto',34,82,'l'],['Clarinetto in si♭',50,94,'l'],['Oboe',58,89,'l'],['Flauto',60,96,'l'],['Corno',35,77,'o'],['Tromba in si♭',52,82,'o'],['Trombone tenore',40,70,'o'],['Timpani',41,65,'p']];
+  var VOC=[['Voce di basso (indicativa)',40,64,'v'],['Voce di soprano (indicativa)',60,84,'v']];
+  var COL={t:'#7a8299',a:'#0b6fc0',l:'#6d3be0',o:'#d6249f',p:'#a8742a',v:'#1a9d5c'};
   function fn(n){return(+aI.value)*Math.pow(2,(n-69)/12)}
   function nm(n){return names[n%12]+(Math.floor(n/12)-1)}
-  var lo=Math.log10(20),hi=Math.log10(20000),gx=20,gw=W-40;
+  var lo=Math.log10(20),hi=Math.log10(20000),gx=20,gw=W-40,hov=null,rows=[];
   function X(f){return gx+(Math.log10(f)-lo)/(hi-lo)*gw}
+  function FX(px){return Math.pow(10,lo+(px-gx)/gw*(hi-lo))}
+  function band(f){for(var i=0;i<BANDS.length;i++)if(f>=BANDS[i][0]&&f<BANDS[i][1])return BANDS[i][2];return''}
+  function who(f){var o=[];INS.concat(VOC).forEach(function(r){if(f>=fn(r[1])-1e-6&&f<=fn(r[2])+1e-6)o.push(r[0].replace(' (indicativa)',''))});return o}
   function draw(){
-    var n=+nI.value,f=fn(n),cy=100;g.clearRect(0,0,W,H);
-    g.fillStyle='rgba(11,111,192,.07)';g.fillRect(gx,30,gw,H-74);
-    [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(F){g.strokeStyle=LN;g.beginPath();g.moveTo(X(F),30);g.lineTo(X(F),H-44);g.stroke();txt(g,F>=1000?F/1000+' kHz':F+' Hz',X(F),H-30,MU,'center');txt(g,fmt(C/F,F>=1000?3:2)+' m',X(F),24,MU,'center','11px Helvetica,Arial,sans-serif')});
-    for(var m=21;m<=108;m++){var ff=fn(m);if(ff<20||ff>20000)continue;g.strokeStyle=m%12===9?C2:'rgba(60,80,160,.35)';g.lineWidth=m%12===0?2:1;g.beginPath();g.moveTo(X(ff),cy+20);g.lineTo(X(ff),cy+45);g.stroke()}
-    g.lineWidth=1;g.fillStyle=C3;g.strokeStyle=C3;for(var h=1;h<=16&&f*h<=20000;h++){g.globalAlpha=1/Math.sqrt(h)*.9+.1;g.beginPath();g.moveTo(X(f*h),60);g.lineTo(X(f*h),cy+20);g.lineWidth=h===1?4:2;g.stroke();if(h<=8)txt(g,String(h),X(f*h),54,C3,'center','600 12px Helvetica,Arial,sans-serif')}g.globalAlpha=1;
-    txt(g,'asse superiore: lunghezza d’onda λ = c/f · tacche: note del temperamento equabile (la = viola) · linee magenta: armoniche naturali',gx,H-8,MU,'left','11px Helvetica,Arial,sans-serif');
-    var s=[];for(var q=1;q<=6;q++)s.push(q+'f₀ = '+fmt(f*q,1)+' Hz');
-    info(root,'nota MIDI '+n+' ('+nm(n)+') · f = '+fmt(+aI.value,0)+'·2^((n−69)/12) = '+fmt(f,2)+' Hz · λ = '+fmt(C/f,3)+' m · '+s.join(' · '))}
-  k.el.addEventListener('click',function(e){var r=k.el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,f=Math.pow(10,lo+(px-gx)/gw*(hi-lo)),n=Math.round(69+12*Math.log2(f/(+aI.value)));n=Math.max(21,Math.min(108,n));nI.value=n;nI.dispatchEvent(new Event('input'))});
+    var n=+nI.value,f=fn(n),y=26,top=22,i,r;rows=[];g.clearRect(0,0,W,H);
+    var bot=H-44;g.fillStyle='rgba(11,111,192,.05)';g.fillRect(gx,top,gw,bot-top);
+    [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(F){g.strokeStyle=LN;g.lineWidth=1;g.beginPath();g.moveTo(X(F),top);g.lineTo(X(F),bot);g.stroke();txt(g,F>=1000?F/1000+' kHz':F+' Hz',X(F),H-30,MU,'center');txt(g,fmt(C/F,F>=1000?3:2)+' m',X(F),16,MU,'center','11px Helvetica,Arial,sans-serif')});
+    if(chk.lb.checked){BANDS.forEach(function(b,j){var x1=X(b[0]),x2=X(b[1]);g.fillStyle='hsla('+(205+j*22)+',55%,'+(j%2?78:70)+'%,.85)';g.fillRect(x1,y,x2-x1-1,30);var nw=x2-x1<60;txt(g,b[2],(x1+x2)/2,y+13,INK,'center',(nw?'600 9px':'600 11px')+' Helvetica,Arial,sans-serif');txt(g,b[0]+'–'+(b[1]>=1000?b[1]/1000+'k':b[1]),(x1+x2)/2,y+25,MU,'center',(nw?'8px':'10px')+' Helvetica,Arial,sans-serif')});y+=38}
+    function block(list,title){txt(g,title,gx+2,y+9,MU,'left','600 11px Helvetica,Arial,sans-serif');y+=13;
+      list.forEach(function(q){var x1=X(fn(q[1])),x2=X(fn(q[2]));g.fillStyle=COL[q[3]];g.globalAlpha=.85;g.fillRect(x1,y,Math.max(2,x2-x1),11);g.globalAlpha=1;
+        var lab=q[0].replace(' (indicativa)','');if(x1>gx+120)txt(g,lab,x1-4,y+9,INK,'right','11px Helvetica,Arial,sans-serif');else txt(g,lab,x2+4,y+9,INK,'left','11px Helvetica,Arial,sans-serif');
+        rows.push({y:y,x1:x1,x2:x2,q:q});y+=14});y+=4}
+    if(chk.ls.checked)block(INS,'Strumenti: estensione delle frequenze fondamentali');
+    if(chk.lv.checked)block(VOC,'Voce umana');
+    if(chk.la.checked){var cy=y;g.fillStyle=C3;g.strokeStyle=C3;txt(g,'armoniche naturali di '+nm(n),gx+2,y+9,MU,'left','600 11px Helvetica,Arial,sans-serif');
+      for(var h=1;h<=16&&f*h<=20000;h++){g.globalAlpha=1/Math.sqrt(h)*.9+.1;g.beginPath();g.moveTo(X(f*h),y+14);g.lineTo(X(f*h),y+44);g.lineWidth=h===1?4:2;g.stroke();g.globalAlpha=1;if(h<=8)txt(g,String(h),X(f*h),y+56,C3,'center','600 12px Helvetica,Arial,sans-serif')}
+      y+=64}
+    if(chk.ln.checked){txt(g,'note del temperamento equabile (la = viola)',gx+2,y+9,MU,'left','600 11px Helvetica,Arial,sans-serif');
+      for(var m=21;m<=108;m++){var ff=fn(m);if(ff<20||ff>20000)continue;g.strokeStyle=m%12===9?C2:'rgba(60,80,160,.4)';g.lineWidth=m%12===0?2:1;g.beginPath();g.moveTo(X(ff),y+14);g.lineTo(X(ff),y+34);g.stroke()}
+      g.strokeStyle=C3;g.lineWidth=2.5;g.beginPath();g.moveTo(X(f),y+10);g.lineTo(X(f),y+38);g.stroke();y+=42}
+    g.lineWidth=1;
+    if(hov){g.strokeStyle=INK;g.lineWidth=1;g.setLineDash([4,3]);g.beginPath();g.moveTo(X(hov.f),top);g.lineTo(X(hov.f),bot);g.stroke();g.setLineDash([])}
+    txt(g,'asse superiore: lunghezza d’onda λ = c/f (c = 343 m/s) · passa il mouse sul grafico per leggere frequenza, nota, banda e strumenti · clic: sceglie la nota',gx,H-8,MU,'left','11px Helvetica,Arial,sans-serif');
+    if(hov){var hf=hov.f,nn=69+12*Math.log2(hf/(+aI.value)),rn=Math.round(nn),cents=Math.round((nn-rn)*100),w=who(hf);
+      if(hov.row)info(root,hov.row.q[0]+': da '+fmt(fn(hov.row.q[1]),1)+' Hz ('+nm(hov.row.q[1])+') a '+fmt(fn(hov.row.q[2]),1)+' Hz ('+nm(hov.row.q[2])+')');
+      else info(root,'f = '+fmt(hf,hf<100?1:0)+' Hz · λ = '+fmt(C/hf,hf<500?2:3)+' m · nota più vicina '+nm(rn)+(cents>=0?' +':' −')+Math.abs(cents)+' cent · banda: '+(band(hf)||'fuori dal campo udibile')+' · fondamentali di: '+(w.length?w.join(', '):'nessuno strumento elencato'))}
+    else{var s=[];for(var q=1;q<=6;q++)s.push(q+'f₀ = '+fmt(f*q,1)+' Hz');
+      info(root,'nota MIDI '+n+' ('+nm(n)+') · f = '+fmt(+aI.value,0)+'·2^((n−69)/12) = '+fmt(f,2)+' Hz · λ = '+fmt(C/f,3)+' m · '+s.join(' · '))}
+  }
+  function pos(e){var r=k.el.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+  k.el.addEventListener('pointermove',function(e){var p=pos(e);if(p.x<gx||p.x>gx+gw){hov=null;draw();return}var row=null;rows.forEach(function(r){if(p.y>=r.y&&p.y<=r.y+12&&p.x>=r.x1-2&&p.x<=r.x2+2)row=r});hov={f:FX(p.x),row:row};draw()});
+  k.el.addEventListener('pointerleave',function(){hov=null;draw()});
+  k.el.addEventListener('click',function(e){var p=pos(e),f=FX(p.x),n=Math.round(69+12*Math.log2(f/(+aI.value)));n=Math.max(21,Math.min(108,n));nI.value=n;nI.dispatchEvent(new Event('input'))});
   root._redraw=draw;draw();
   sound(root,function(c,m){var o=c.createOscillator(),sel=$(root,'[name=tim]'),N=16;function w(){var re=new Float32Array(N+1),im=new Float32Array(N+1);if(sel.value==='sine')im[1]=1;else for(var h=1;h<=N;h++)im[h]=1/h;return c.createPeriodicWave(re,im)}
     o.setPeriodicWave(w());o.frequency.value=fn(+nI.value);o.connect(m);o.start();return{update:function(){o.setPeriodicWave(w());o.frequency.setTargetAtTime(fn(+nI.value),c.currentTime,.01)},stop:function(){o.stop()}}});
+}
+
+/* 0d. serie di Fourier: f(t) = A0 + somma An·sin(n·ω·t + φn) */
+function fourier(root){
+  var k=cvs($(root,'canvas')),g=k.g,W=k.w,H=k.h,fI=bind(root,'f0',function(v){return fmt(v,0)}),a0=bind(root,'a0',function(v){return fmt(v,1)}),
+    A=[1,2,3].map(function(n){return bind(root,'a'+n,function(v){return fmt(v,1)})}),P=[1,2,3].map(function(n){return bind(root,'p'+n,function(v){return fmt(v,0)})}),
+    cols=['#1a9d5c',C3,INK],sub=['₁','₂','₃'];
+  function draw(t){
+    var f0=+fI.value,T0=1/f0,off=+a0.value,am=A.map(function(v){return+v.value}),ph=P.map(function(v){return+v.value*Math.PI/180}),w=TAU*f0;
+    var pl=46,pr=540,pw=pr-pl,pt=30,pb=H-34,cy=(pt+pb)/2,ymax=Math.max(1,Math.abs(off)+am[0]+am[1]+am[2]),sc=((pb-pt)/2-4)/ymax,win=4*T0,tau=reduce?0:t*T0*.12,i,n;
+    g.clearRect(0,0,W,H);g.fillStyle='rgba(11,111,192,.05)';g.fillRect(pl,pt,pw,pb-pt);
+    g.strokeStyle=LN;g.lineWidth=1;for(i=0;i<=4;i++){var gx=pl+pw*i/4;g.beginPath();g.moveTo(gx,pt);g.lineTo(gx,pb);g.stroke()}
+    g.beginPath();g.moveTo(pl,cy);g.lineTo(pr,cy);g.stroke();
+    txt(g,fmt(-win/2*1000,1)+' ms',pl,pb+14,MU,'left');txt(g,'0',pl+pw/2,pb+14,MU,'center');txt(g,fmt(win/2*1000,1)+' ms',pr,pb+14,MU,'right');txt(g,'tempo',pl+pw/2,pb+28,MU,'center');
+    txt(g,'+'+fmt(ymax,0),pl-4,pt+10,MU,'right');txt(g,'−'+fmt(ymax,0),pl-4,pb,MU,'right');txt(g,'0',pl-4,cy+4,MU,'right');
+    if(off!==0){g.strokeStyle=MU;g.setLineDash([5,4]);g.beginPath();g.moveTo(pl,cy-off*sc);g.lineTo(pr,cy-off*sc);g.stroke();g.setLineDash([]);txt(g,'A₀',pr-4,cy-off*sc-4,MU,'right')}
+    for(n=0;n<3;n++){g.strokeStyle=cols[n];g.lineWidth=1.3;g.beginPath();for(i=0;i<=pw;i++){var tt=-win/2+win*i/pw+tau,y=cy-(am[n]*Math.sin((n+1)*w*tt+ph[n]))*sc;i?g.lineTo(pl+i,y):g.moveTo(pl+i,y)}g.stroke()}
+    g.strokeStyle='#d62030';g.lineWidth=2.6;g.beginPath();for(i=0;i<=pw;i++){var t2=-win/2+win*i/pw+tau,v=off;for(n=0;n<3;n++)v+=am[n]*Math.sin((n+1)*w*t2+ph[n]);var y2=cy-v*sc;i?g.lineTo(pl+i,y2):g.moveTo(pl+i,y2)}g.stroke();
+    g.lineWidth=1;g.fillStyle='rgba(255,255,255,.85)';g.fillRect(pl+4,pt+2,190,60);txt(g,'f(t), somma',pl+8,pt+14,'#d62030','left','600 12px Helvetica,Arial,sans-serif');for(n=0;n<3;n++)txt(g,'A'+sub[n]+' sin('+(n?(n+1):'')+'ωt+φ'+sub[n]+') · '+fmt((n+1)*f0,0)+' Hz',pl+8+(n+1)*0,pt+14+(n+1)*14,cols[n],'left','12px Helvetica,Arial,sans-serif');
+    /* spettro */
+    var sl=580,sr=W-14,sw=sr-sl,sh=pb-pt-18,sm=Math.max(1,Math.abs(off),am[0],am[1],am[2]),bw=22;
+    g.fillStyle='rgba(11,111,192,.05)';g.fillRect(sl-10,pt,sw+10,pb-pt);txt(g,'spettro: ampiezza',sl-4,pt-8,MU,'left','600 12px Helvetica,Arial,sans-serif');
+    g.strokeStyle=INK;g.lineWidth=1.2;g.beginPath();g.moveTo(sl-6,pb);g.lineTo(sr,pb);g.stroke();
+    var vals=[Math.abs(off),am[0],am[1],am[2]],lab=['A₀','A₁','A₂','A₃'],fr=['0 Hz',fmt(f0,0),fmt(2*f0,0),fmt(3*f0,0)+' Hz'],colb=[MU,cols[0],cols[1],cols[2]];
+    for(i=0;i<4;i++){var bx=sl+8+i*(sw-24)/3,hh=vals[i]/sm*sh;g.fillStyle=colb[i];g.fillRect(bx-bw/2,pb-hh,bw,hh);txt(g,fmt(i?vals[i]:off,1),bx,pb-hh-4,colb[i],'center','600 11px Helvetica,Arial,sans-serif');txt(g,lab[i],bx,pb+14,colb[i],'center','600 12px Helvetica,Arial,sans-serif');txt(g,fr[i],bx,pb+28,MU,'center','10px Helvetica,Arial,sans-serif');if(i)txt(g,'φ'+sub[i-1]+'='+fmt(+P[i-1].value,0)+'°',bx,pb-hh-16,MU,'center','10px Helvetica,Arial,sans-serif')}
+    info(root,'ω = 2π·f₀ = 2π·'+fmt(f0,0)+' = '+fmt(w,1)+' rad/s · T₀ = 1/f₀ = '+fmt(T0*1000,2)+' ms · le armoniche cadono a f₀, 2f₀, 3f₀ · A₀ sposta il segnale in alto o in basso e non si sente · le fasi φₙ cambiano la forma del segnale ma non lo spettro di ampiezza')}
+  loop(root,draw);
+  sound(root,function(c,m){var o=c.createOscillator(),gn=c.createGain();
+    function wv(){var re=new Float32Array(4),im=new Float32Array(4);for(var n=1;n<=3;n++){var a=+A[n-1].value,p=+P[n-1].value*Math.PI/180;re[n]=a*Math.sin(p);im[n]=a*Math.cos(p)}return c.createPeriodicWave(re,im,{disableNormalization:true})}
+    function gv(){var s=(+A[0].value)+(+A[1].value)+(+A[2].value);return s>1?1/s:1}
+    o.setPeriodicWave(wv());o.frequency.value=+fI.value;gn.gain.value=gv();o.connect(gn);gn.connect(m);o.start();
+    return{update:function(){o.setPeriodicWave(wv());o.frequency.setTargetAtTime(+fI.value,c.currentTime,.01);gn.gain.setTargetAtTime(gv(),c.currentTime,.02)},stop:function(){o.stop()}}});
 }
 
 /* 0c. spettrogramma: STFT di un segnale sintetico, effetto della finestra */
@@ -518,7 +580,7 @@ function grand(root){
   sound(root,function(c,m){var gn=c.createGain();gn.gain.value=+aI.value;gn.connect(m);var o=osc(c,'sine',+fI.value,gn);return{update:function(){o.frequency.setTargetAtTime(+fI.value,c.currentTime,.02);gn.gain.setTargetAtTime(+aI.value,c.currentTime,.02)},stop:function(){o.stop()}}});
   loop(root,draw);
 }
-var map={tipi:tipi,grand:grand,spett:spett,fronti:fronti,ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
+var map={tipi:tipi,grand:grand,fourier:fourier,spett:spett,fronti:fronti,ruota:ruota,grad:grad,viagg:viagg,staz:staz,fase:fase,armo:armo,fft:fft,inten:inten,dbsum:dbsum,rms:rms,interf:interf,tubo:tubo,helm:helm,dopp:dopp,haas:haas,diffr:diffr,form:form,chart:chart};
 document.querySelectorAll('[data-ac]').forEach(function(r){var f=map[r.getAttribute('data-ac')];if(f){try{f(r)}catch(e){console.error('demo '+r.getAttribute('data-ac'),e)}}});
 document.querySelectorAll('li.mc').forEach(function(li){var ok=li.getAttribute('data-ok'),bs=li.querySelectorAll('.mo'),fb=li.querySelector('.fb'),v=fb.querySelector('.v');
 bs.forEach(function(b){b.addEventListener('click',function(){var good=b.getAttribute('data-l')===ok;bs.forEach(function(x){x.disabled=true;if(x.getAttribute('data-l')===ok&&!good)x.classList.add('rv')});b.classList.add(good?'ok':'no');fb.classList.toggle('bad',!good);v.textContent=good?'Risposta corretta':'Risposta sbagliata: la risposta giusta è la '+ok.toUpperCase();fb.hidden=false})});
